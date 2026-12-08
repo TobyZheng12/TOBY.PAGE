@@ -49,3 +49,16 @@
     fig.addEventListener('pointerleave', () => { img.style.transform = ''; });
   });
 })();
+
+/* Mentor invitation: chosen topics are added to the email draft. Without JS the link still opens a plain email. */
+(() => {
+  const box = document.querySelector('.mentor-ask'); if (!box) return;
+  const link = box.querySelector('.mentor-send'), base = link.getAttribute('href').split('&body=')[0];
+  const update = () => {
+    const picked = [...box.querySelectorAll('.topics input:checked')].map(i => '- ' + i.value);
+    let body = 'Hi Toby,\n\n';
+    if (picked.length) body += 'I\u2019d be glad to mentor you. Things I could help with:\n' + picked.join('\n') + '\n\n';
+    link.setAttribute('href', base + '&body=' + encodeURIComponent(body));
+  };
+  box.addEventListener('change', update); update();
+})();
