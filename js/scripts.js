@@ -55,10 +55,14 @@
   const box = document.querySelector('.mentor-ask'); if (!box) return;
   const link = box.querySelector('.mentor-send'), base = link.getAttribute('href').split('&body=')[0];
   const update = () => {
-    const picked = [...box.querySelectorAll('.topics input:checked')].map(i => '- ' + i.value);
+    const other = box.querySelector('.other-text'), otherBox = box.querySelector('#topic-other');
+    const extra = other ? other.value.trim() : '';
+    const picked = [...box.querySelectorAll('.topics input[type=checkbox]:checked')].map(i => '- ' + (i === otherBox && extra ? extra : i.value));
     let body = 'Hi Toby,\n\n';
     if (picked.length) body += 'I\u2019d be glad to mentor you. Things I could help with:\n' + picked.join('\n') + '\n\n';
     link.setAttribute('href', base + '&body=' + encodeURIComponent(body));
   };
+  const otherInput = box.querySelector('.other-text'), otherCheck = box.querySelector('#topic-other');
+  if (otherInput && otherCheck) otherInput.addEventListener('input', () => { otherCheck.checked = otherInput.value.trim() !== ''; update(); });
   box.addEventListener('change', update); update();
 })();
