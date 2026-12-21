@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
 <link rel="canonical" href="https://yitongz.com/mission/">
+<meta name="theme-color" content="#070B14">
 <title>Houston, We Have a Mission · Elder Yitong “Toby” Zheng</title>
 <meta name="description" content="Elder Yitong “Toby” Zheng — Texas Houston West Mission. Photos, weekly updates and the whole journey.">
 <meta property="og:title" content="Houston, We Have a Mission">
@@ -12,82 +13,206 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#070B14;--panel:#0C1220;--line:#1B2335;--line2:#222C42;--text:#E8ECF6;--head:#F4F6FB;--muted:#B7C0D6;--dim:#8D99B5;--accent:#FF7A3D}
+  /* Tokens: decided once, used everywhere on this page */
+  :root{--bg:#070B14;--panel:#0C1220;--line:#1B2335;--line2:#222C42;--text:#E8ECF6;--head:#F4F6FB;--muted:#B7C0D6;--dim:#8D99B5;--accent:#FF7A3D;--accent-2:#FFB08A;--ink:#0A0F1C;--green:#3DDC97;
+        --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:72px;--s7:96px;--r:16px}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
-  a{color:var(--accent)} a:hover{color:#FFA270}
+  html{color-scheme:dark}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)} a:hover{color:var(--accent-2)}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .wrap{max-width:1180px;margin:0 auto}
   .mono{font-family:'JetBrains Mono',monospace;letter-spacing:.16em;font-size:13px}
   .display{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;color:var(--head)}
   .stars{background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 32%,#cfd8ff 50%,transparent 51%),radial-gradient(1px 1px at 88% 46%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 64%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 62% 74%,#cfd8ff 50%,transparent 51%),radial-gradient(1px 1px at 6% 88%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 94% 84%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 34% 8%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 54% 54%,#fff 50%,transparent 51%);background-size:520px 520px}
-  section{padding:96px 24px;border-bottom:1px solid var(--line)}
-  .btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none}
-  .cta{background:var(--accent);color:#0A0F1C}.cta:hover{background:#FF9156;color:#0A0F1C}
-  .ghost{border:1.5px solid #3A4660;color:var(--text);font-weight:600}.ghost:hover{border-color:var(--accent);color:var(--accent)}
-  .card{border:1px solid var(--line2);border-radius:16px;padding:28px;background:var(--panel);display:flex;flex-direction:column;gap:12px}
-  .card h3{margin:0;font-size:22px;color:var(--head)} .card p{margin:0;font-size:16px;line-height:1.6;color:#A9B3CA}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .stats>div{background:var(--panel);padding:24px 28px;display:flex;flex-direction:column;gap:8px}
-  .h2{margin:0;font-size:clamp(44px,6vw,72px);line-height:1}
+  section{padding:var(--s7) var(--s3);border-bottom:1px solid var(--line)}
   .eyebrow{margin:0;color:var(--accent);letter-spacing:.2em}
-  /* Menu: clear, tappable pills (44px tall) */
+  .h2{margin:0;font-size:clamp(44px,6vw,72px);line-height:1}
+
+  /* Buttons: one primary (filled) per screen, the rest outlined */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s}
+  .cta{background:var(--accent);color:var(--ink)} .cta:hover{background:#FF9156;color:var(--ink)}
+  .cta-xl{min-height:68px;padding:0 34px;font-size:19px;white-space:nowrap;box-shadow:0 10px 32px -10px rgba(255,122,61,.65)}
+  .cta-xl:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(255,122,61,.8)}
+  .ghost{border:1.5px solid #3A4660;color:var(--text);font-weight:600}.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  .card{border:1px solid var(--line2);border-radius:var(--r);padding:28px;background:var(--panel);display:flex;flex-direction:column;gap:12px}
+  .card h3{margin:0;font-size:22px;color:var(--head)} .card p{margin:0;font-size:16px;line-height:1.6;color:#A9B3CA}
+  a.card{text-decoration:none;transition:border-color .2s,transform .2s}
+  a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .stats>div{background:var(--panel);padding:24px 28px;display:flex;flex-direction:column;gap:8px}
+  .stat-label{font-size:12px;color:var(--dim)}
+  .stat-big{font-size:20px;font-weight:600;color:var(--head)}
+  .stat-sub{font-size:15px;color:#9AA6C2}
+
+  /* Menu: tappable pills (44px) */
+  .topnav{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:space-between;align-items:center}
+  .status{display:flex;align-items:center;gap:12px;color:#9AA6C2}
+  .status i{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:ping 2.4s infinite}
   .navlinks{display:flex;gap:10px}
   .navlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #2E3A55;border-radius:999px;background:rgba(12,18,32,.7);color:#D3DAEA;text-decoration:none;letter-spacing:.14em;white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
   .navlinks a:hover{border-color:var(--accent);color:var(--accent)}
-  .navlinks a.hot{border-color:rgba(255,122,61,.55);color:#FFB08A}
-  .navlinks a.hot:hover{background:var(--accent);border-color:var(--accent);color:#0A0F1C}
-  @media (max-width:560px){nav>.navlinks{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:8px}.navlinks a{padding:0 4px;font-size:12px;letter-spacing:.08em}}
-  /* Clickable cards lift on hover */
-  a.card{transition:border-color .2s,transform .2s}
-  a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
-  a.card h3{color:var(--head)}
-  .btn{transition:background .2s,border-color .2s,color .2s}
-  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  @media (prefers-reduced-motion:reduce){a.card,a.card:hover{transition:none;transform:none}}
+  .navlinks a.hot{border-color:rgba(255,122,61,.55);color:var(--accent-2)}
+  .navlinks a.hot:hover{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+
+  /* Hero: words on the left, the flight path on the right */
+  .hero{padding:32px var(--s3) var(--s7);border-bottom:1px solid var(--line)}
+  .hero-inner{display:flex;flex-direction:column;gap:var(--s5)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--s5);align-items:center}
+  .hero-copy{display:flex;flex-direction:column;gap:var(--s3)}
+  .hero h1{margin:0;font-size:clamp(64px,7.6vw,120px);line-height:.9}
+  .ref{display:flex;align-items:flex-start;gap:10px;margin:-6px 0 0;font-size:14px;line-height:1.5;color:var(--dim);max-width:520px}
+  .ref b{flex:none;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:11px;letter-spacing:.16em;color:var(--ink);background:#9AA6C2;border-radius:4px;padding:3px 6px;margin-top:1px}
+  .lede{margin:0;font-size:clamp(18px,2vw,21px);line-height:1.55;color:var(--muted);max-width:620px}
+  .lede strong{color:var(--head);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-top:4px}
+  .hint{margin:-8px 0 0;font-size:14px;color:var(--dim)}
+
+  .flight{position:relative;border:1px solid var(--line2);border-radius:20px;background:radial-gradient(120% 90% at 50% 0%,#14203A 0%,var(--panel) 60%);padding:var(--s3);overflow:hidden}
+  .flight-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--dim)}
+  .flight-head span:last-child{color:var(--accent-2)}
+  .flight svg{display:block;width:100%;height:auto;margin:8px 0 4px;overflow:visible}
+  .trail-base{fill:none;stroke:#2E3A55;stroke-width:2;stroke-dasharray:2 8;stroke-linecap:round}
+  .trail{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 3.2s cubic-bezier(.45,0,.2,1) .4s forwards}
+  .pin{fill:var(--bg);stroke:var(--accent);stroke-width:2.5}
+  .pin-start{stroke:#9AA6C2}
+  .pulse{fill:none;stroke:var(--accent);stroke-width:2;transform-box:fill-box;transform-origin:center;opacity:0;animation:pulse 2.2s ease-out 3.6s infinite}
+  .twinkle{fill:#cfd8ff;animation:twinkle 3s ease-in-out infinite}
+  .twinkle:nth-of-type(2n){animation-delay:1.1s}.twinkle:nth-of-type(3n){animation-delay:2s}
+  .ends{display:flex;justify-content:space-between;gap:var(--s2)}
+  .ends div{display:flex;flex-direction:column;gap:4px}
+  .ends div:last-child{text-align:right}
+  .ends .city{white-space:nowrap;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1;color:var(--head);letter-spacing:.02em}
+  .ends .when{font-size:13px;color:#9AA6C2}
+
+  /* Load-in: words arrive in order (skipped for reduced motion) */
+  .rise{animation:rise .7s cubic-bezier(.16,1,.3,1) both}
+  .d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.2s}.d4{animation-delay:.28s}.d5{animation-delay:.36s}.d6{animation-delay:.44s}
+
+  /* Phone: the photos button follows your thumb once the hero scrolls away */
+  .dock{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:none}
+  .dock a{position:relative;width:100%}
+  .dock::before{content:"";position:absolute;left:-16px;right:-16px;bottom:calc(-16px - env(safe-area-inset-bottom));height:calc(100% + 48px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(7,11,20,0),rgba(7,11,20,.92) 45%);pointer-events:none}
+  @media (max-width:640px){
+    .dock{display:block;visibility:hidden;opacity:0;transform:translateY(20px);transition:opacity .25s,transform .25s,visibility .25s}
+    .dock.show{visibility:visible;opacity:1;transform:none}
+  }
+
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+  @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,220,151,.55)}80%,100%{box-shadow:0 0 0 8px rgba(61,220,151,0)}}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+
+  /* Page change: Home -> Mission lifts off like a launch */
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:.45s cubic-bezier(.5,0,.75,0) both vt-sink}
+  ::view-transition-new(root){animation:.75s cubic-bezier(.16,1,.3,1) both vt-launch}
+  @keyframes vt-sink{to{opacity:.35;transform:translateY(6%) scale(.94);filter:blur(2px)}}
+  @keyframes vt-launch{from{transform:translateY(100%)}}
+
+  /* Short laptop screens: keep the photos button above the fold */
+  @media (min-width:901px) and (max-height:860px){
+    .hero h1{font-size:min(7.6vw,11.5vh,120px)}
+    .hero-copy{gap:20px}
+    .hero-inner{gap:var(--s4)}
+  }
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .flight{max-width:560px}
+  }
+  @media (max-width:560px){
+    .topnav>.navlinks{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:8px}
+    .navlinks a{padding:0 4px;font-size:12px;letter-spacing:.08em}
+    .hero-inner{gap:var(--s4)}
+    .actions .btn{width:100%}
+    .stats>div{padding:20px 22px}
+    .cta-xl{padding:0 20px;font-size:17px}
+    .flight{padding:18px}
+    .ends .city{font-size:22px}
+    .ends .when{font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .trail{stroke-dashoffset:0}
+    ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+  }
 </style>
 </head>
 <body>
 
-<header class="stars" style="padding:32px 24px 96px;border-bottom:1px solid var(--line)">
-  <div class="wrap" style="display:flex;flex-direction:column;gap:72px">
-    <nav aria-label="Primary" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center">
-      <div class="mono" style="display:flex;align-items:center;gap:12px;color:#9AA6C2">
-        <span style="width:10px;height:10px;border-radius:50%;background:#3DDC97"></span>MISSION CONTROL · LIVE
-      </div>
-      <div class="mono navlinks" aria-label="Site">
+<header class="hero stars">
+  <div class="wrap hero-inner">
+    <nav class="topnav" aria-label="Primary">
+      <div class="mono status"><i aria-hidden="true"></i>MISSION CONTROL · LIVE</div>
+      <div class="mono navlinks">
         <a href="/">HOME</a>
         <a href="/#story">MY STORY</a>
         <a class="hot" href="/#mentor">MENTOR</a>
       </div>
     </nav>
 
-    <div style="display:flex;flex-direction:column;gap:28px;max-width:980px">
-      <p class="mono eyebrow" style="font-size:15px">ELDER YITONG “TOBY” ZHENG · 郑长老</p>
-      <h1 class="display" style="margin:0;font-size:clamp(64px,11vw,168px);line-height:.9">Houston,<br>we have<br>a mission.</h1>
-      <p style="margin:0;font-size:clamp(18px,2vw,22px);line-height:1.55;color:var(--muted);max-width:680px">From Provo to the Texas Houston West Mission. Two years of serving, teaching and finding the people Heavenly Father has prepared. Follow the whole journey here.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:8px">
-        <a class="btn cta" href="https://photos.app.goo.gl/aA5MabhXtGWPoSjGA">View the photos
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn ghost" href="mailto:yitong.zheng@missionary.org">Write to me</a>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="mono eyebrow rise d1" style="font-size:15px">ELDER YITONG “TOBY” ZHENG · 郑长老</p>
+        <h1 class="display rise d2">Houston,<br>we have<br>a mission.</h1>
+        <p class="ref rise d3"><b>THE REFERENCE</b><span>A play on the famous Apollo 13 line, “Houston, we have a problem.”</span></p>
+        <p class="lede rise d4">From Provo to the Texas Houston West Mission. Two years of serving, teaching and finding the people Heavenly Father has prepared. <strong>Here you can see my photos, get my Monday emails and write to me.</strong></p>
+        <div class="actions rise d5" id="heroActions">
+          <a class="btn cta cta-xl" href="https://photos.app.goo.gl/aA5MabhXtGWPoSjGA">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10.5" r="1.8"/><path d="m21 16-5-5-8 9"/></svg>
+            See my mission photos
+          </a>
+          <a class="btn ghost" href="mailto:yitong.zheng@missionary.org">Write to me</a>
+        </div>
+        <p class="hint rise d6">Opens my Google Photos album. New pictures are added as they come in.</p>
       </div>
+
+      <figure class="flight rise d4" style="margin:0" aria-labelledby="flight-cap">
+        <div class="mono flight-head"><span>FLIGHT PATH</span><span id="phase">PRE-LAUNCH</span></div>
+        <svg id="flightSvg" viewBox="0 0 400 230" role="img" aria-label="A rocket flies along a dotted path from Provo, Utah to Houston, Texas">
+          <circle class="twinkle" cx="40" cy="40" r="1.4"/><circle class="twinkle" cx="120" cy="22" r="1.1"/><circle class="twinkle" cx="300" cy="30" r="1.5"/><circle class="twinkle" cx="370" cy="80" r="1.1"/><circle class="twinkle" cx="210" cy="140" r="1.2"/><circle class="twinkle" cx="70" cy="120" r="1"/>
+          <path class="trail-base" d="M40 190 Q200 -10 360 190"/>
+          <path class="trail" id="route" d="M40 190 Q200 -10 360 190"/>
+          <circle class="pin pin-start" cx="40" cy="190" r="7"/>
+          <circle class="pulse" cx="360" cy="190" r="9"/>
+          <circle class="pin" cx="360" cy="190" r="7"/>
+          <g id="rocket" opacity="0">
+            <g transform="rotate(0)">
+              <path d="M-14 -5 2 -5 C9 -5 14 -2 16 0 14 2 9 5 2 5 L-14 5Z" fill="#F4F6FB"/>
+              <circle cx="3" cy="0" r="2.2" fill="#0C1220"/>
+              <path d="M-10 -5 -15 -11 -5 -5ZM-10 5 -15 11 -5 5Z" fill="#FF7A3D"/>
+              <path d="M-14 -3 -24 0 -14 3Z" fill="#FFB08A"><animate attributeName="d" dur=".18s" repeatCount="indefinite" values="M-14 -3 -24 0 -14 3Z;M-14 -3 -20 0 -14 3Z;M-14 -3 -24 0 -14 3Z"/></path>
+            </g>
+            <set attributeName="opacity" to="1" begin="0.4s" fill="freeze"/>
+            <animateMotion dur="3.2s" begin="0.4s" fill="freeze" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1" keyPoints="0;1">
+              <mpath href="#route"/>
+            </animateMotion>
+          </g>
+        </svg>
+        <figcaption id="flight-cap" class="ends">
+          <div><span class="mono" style="font-size:11px;color:var(--dim)">LAUNCH PAD</span><span class="city">Provo, UT</span><span class="when">Provo MTC<br>Dec 30, 2026</span></div>
+          <div><span class="mono" style="font-size:11px;color:var(--dim)">DESTINATION</span><span class="city">Houston, TX</span><span class="when">Arriving<br>Jan 19, 2027</span></div>
+        </figcaption>
+      </figure>
     </div>
 
-    <div class="stats">
+    <div class="stats rise d6">
       <div>
-        <span class="mono" style="font-size:12px;color:var(--dim)" id="statusLabel">COUNTDOWN TO LAUNCH</span>
-        <span class="display" style="font-size:56px;line-height:1;color:var(--accent)" id="statusValue">T–10 DAYS</span>
+        <span class="mono stat-label" id="statusLabel">MISSION BEGINS</span>
+        <span class="display" style="font-size:56px;line-height:1;color:var(--accent)" id="statusValue">DEC 30, 2026</span>
       </div>
       <div>
-        <span class="mono" style="font-size:12px;color:var(--dim)">LAUNCH PAD</span>
-        <span style="font-size:20px;font-weight:600;color:var(--head)">Provo MTC</span>
-        <span style="font-size:15px;color:#9AA6C2">Dec 30, 2026</span>
+        <span class="mono stat-label">MISSION</span>
+        <span class="stat-big">Texas Houston West</span>
+        <span class="stat-sub">December 2026 – December 2028</span>
       </div>
       <div>
-        <span class="mono" style="font-size:12px;color:var(--dim)">DESTINATION</span>
-        <span style="font-size:20px;font-weight:600;color:var(--head)">Texas Houston West</span>
-        <span style="font-size:15px;color:#9AA6C2">Arriving Jan 19, 2027</span>
+        <span class="mono stat-label">LANGUAGE</span>
+        <span class="stat-big">Mandarin <span lang="zh-Hans">中文</span></span>
+        <span class="stat-sub">A Mandarin-speaking mission</span>
       </div>
     </div>
   </div>
@@ -114,11 +239,12 @@
       <p class="mono eyebrow">TRANSMISSIONS</p>
       <h2 class="display h2">Weekly updates from the field</h2>
       <p style="margin:0;font-size:18px;line-height:1.65;color:var(--muted);max-width:600px">I send an email every Monday with stories, lessons and the best photos of the week. The album updates as new pictures come in. Want to be on the list? Send me a note.</p>
+      <p style="margin:4px 0 0"><a class="btn ghost" href="mailto:yitong.zheng@missionary.org?subject=Please%20add%20me%20to%20your%20Monday%20emails">Join my Monday emails</a></p>
     </div>
     <div class="card" style="flex:1 1 340px;min-width:0;border-radius:20px;padding:32px;gap:16px">
-      <span class="mono" style="font-size:12px;color:var(--dim)">MISSIONARY EMAIL</span>
+      <span class="mono stat-label">MISSIONARY EMAIL</span>
       <a href="mailto:yitong.zheng@missionary.org" style="font-size:20px;font-weight:600;color:var(--head);text-decoration:none;overflow-wrap:anywhere">yitong.zheng@<wbr>missionary.org</a>
-      <span class="mono" style="font-size:12px;color:var(--dim);margin-top:8px">PHOTO ALBUM</span>
+      <span class="mono stat-label" style="margin-top:8px">PHOTO ALBUM</span>
       <a href="https://photos.app.goo.gl/aA5MabhXtGWPoSjGA" style="font-size:18px;font-weight:600;text-decoration:none">Houston, We Have a Mission →</a>
     </div>
   </div>
@@ -128,8 +254,8 @@
   <div class="wrap" style="display:flex;flex-direction:column;gap:32px">
     <p class="mono eyebrow">MORE ABOUT ME</p>
     <div class="grid">
-      <a class="card" href="/#story" style="text-decoration:none"><h3>My story →</h3><p>How a kid from China ended up at BYU, and how I found the gospel.</p></a>
-      <a class="card" href="/#mentor" style="text-decoration:none"><h3>Would you be my mentor? →</h3><p>I love being mentored. I’d love to hear what you’ve learned about faith, life or work.</p></a>
+      <a class="card" href="/#story"><h3>My story →</h3><p>How a kid from China ended up at BYU, and how I found the gospel.</p></a>
+      <a class="card" href="/#mentor"><h3>Would you be my mentor? →</h3><p>I love being mentored. I’d love to hear what you’ve learned about faith, life or work.</p></a>
     </div>
   </div>
 </section>
@@ -142,29 +268,61 @@
   </div>
 </section>
 
-<footer style="padding:32px 24px">
+<footer id="pageFoot" style="padding:32px 24px">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:var(--dim)">
     <span>Elder Yitong “Toby” Zheng · The Church of Jesus Christ of Latter-day Saints</span>
     <span>Texas Houston West Mission</span>
   </div>
 </footer>
 
+<div class="dock" id="dock">
+  <a class="btn cta cta-xl" href="https://photos.app.goo.gl/aA5MabhXtGWPoSjGA" tabindex="-1">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10.5" r="1.8"/><path d="m21 16-5-5-8 9"/></svg>
+    See my mission photos
+  </a>
+</div>
+
 <script>
   (function () {
+    // Countdown before Dec 30, 2026; mission clock during; a fixed label after.
     var launch = new Date('2026-12-30T12:00:00-07:00').getTime();
+    var landing = new Date('2027-01-19T00:00:00-06:00').getTime();
+    var home = new Date('2029-01-01T00:00:00-06:00').getTime();
     var day = 86400000, now = Date.now();
     var label = document.getElementById('statusLabel');
     var value = document.getElementById('statusValue');
-    if (now >= new Date('2029-01-01T00:00:00-06:00').getTime()) {
-      label.textContent = 'MISSION';
-      value.textContent = '2026–2028';
+    var phase = document.getElementById('phase');
+    if (now >= home) {
+      label.textContent = 'MISSION'; value.textContent = '2026–2028'; phase.textContent = 'MISSION COMPLETE';
     } else if (now < launch) {
       var d = Math.ceil((launch - now) / day);
       label.textContent = 'COUNTDOWN TO LAUNCH';
       value.textContent = 'T–' + d + (d === 1 ? ' DAY' : ' DAYS');
+      phase.textContent = 'PRE-LAUNCH';
     } else {
       label.textContent = 'MISSION CLOCK';
       value.textContent = 'DAY ' + (Math.floor((now - launch) / day) + 1);
+      phase.textContent = now < landing ? 'IN TRAINING' : 'IN ORBIT · HOUSTON';
+    }
+
+    // Reduced motion: show the finished flight path, no animation.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var svg = document.getElementById('flightSvg');
+      if (svg && svg.pauseAnimations) { svg.setCurrentTime(10); svg.pauseAnimations(); }
+    }
+
+    // Phone: show the photos button at the bottom once the hero buttons scroll away.
+    var dock = document.getElementById('dock');
+    var link = dock.querySelector('a');
+    if ('IntersectionObserver' in window) {
+      var heroVisible = true, footVisible = false;
+      var update = function () {
+        var show = !heroVisible && !footVisible;
+        dock.classList.toggle('show', show);
+        link.tabIndex = show ? 0 : -1;
+      };
+      new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; update(); }).observe(document.getElementById('heroActions'));
+      new IntersectionObserver(function (e) { footVisible = e[0].isIntersecting; update(); }).observe(document.getElementById('pageFoot'));
     }
   })();
 </script>

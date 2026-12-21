@@ -385,3 +385,11 @@ a.zoom:hover .zoom-badge,a.zoom:focus-visible .zoom-badge{background:#fff;color:
 
 /* Motion --------------------------------------------------------------- */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Page change: arriving back on Home from /mission/ settles in from above */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.4s cubic-bezier(.5,0,.75,0) both vt-out}
+::view-transition-new(root){animation:.6s cubic-bezier(.16,1,.3,1) both vt-in}
+@keyframes vt-out{to{opacity:0;transform:translateY(-4%) scale(.97)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(24px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
