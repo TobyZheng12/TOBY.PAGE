@@ -10,6 +10,15 @@
 <meta name="description" content="Elder Yitong “Toby” Zheng — Texas Houston West Mission. Photos, weekly updates and the whole journey.">
 <meta property="og:title" content="Houston, We Have a Mission">
 <meta property="og:description" content="Follow Elder Yitong “Toby” Zheng’s mission in the Texas Houston West Mission.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yitongz.com/mission/">
+<meta property="og:image" content="https://yitongz.com/assets/img/og-mission.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Houston, we have a mission. Elder Yitong “Toby” Zheng, Texas Houston West Mission, 2026–2028.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Houston, We Have a Mission">
+<meta name="twitter:image" content="https://yitongz.com/assets/img/og-mission.jpg">
 <script>
   // Opening animation: only on a fresh visit to the top of the page, never with reduced motion.
   (function () {
@@ -164,6 +173,76 @@
     .dock.show{visibility:visible;opacity:1;transform:none}
   }
 
+
+  /* Today on the mission: progress, Houston time, scripture, Chinese */
+  .progress{gap:18px}
+  .progress-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .progress-read{font-size:16px;color:var(--head);font-weight:600}
+  .ptrack{position:relative;height:12px;border-radius:999px;background:#151D30;border:1px solid var(--line2)}
+  .pfill{position:absolute;left:0;top:0;bottom:0;width:var(--pct,0%);min-width:12px;border-radius:999px;background:linear-gradient(90deg,#9AA6C2,var(--accent));transition:width 1.6s cubic-bezier(.45,0,.2,1)}
+  html.fx .progress:not(.in) .pfill{width:0}
+  .tick{position:absolute;top:50%;left:var(--at);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--bg);border:2px solid #3A4660}
+  .tick.done{border-color:var(--accent);background:var(--accent)}
+  .ticks{position:relative;height:16px;font-size:11px;letter-spacing:.12em;color:var(--dim)}
+  .ticks span{position:absolute;left:var(--at);transform:translateX(-50%);white-space:nowrap}
+  .ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+  .ticks span.done{color:var(--accent-2)}
+  .today-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .clock{font-size:64px;line-height:1;color:var(--head)}
+  .clock small{font-size:28px;color:var(--dim);margin-left:6px}
+  .note{margin:0;font-size:15px;line-height:1.5;color:#A9B3CA}
+  .note b{color:var(--accent-2);font-weight:600}
+  .scripture{margin:0;font-size:17px;line-height:1.6;color:var(--text)}
+  .scripture::before{content:"“"}.scripture::after{content:"”"}
+  .cite{font-size:12px;color:var(--accent-2);font-style:normal}
+  .flip{position:relative;display:grid;min-height:190px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;perspective:900px;border-radius:12px}
+  .flip:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  .face{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px;border-radius:12px;background:#111A2E;border:1px solid #2A3550;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+  .face.back{transform:rotateY(180deg);background:#1A1420;border-color:rgba(255,122,61,.4)}
+  .flip.on .front{transform:rotateY(-180deg)}.flip.on .back{transform:rotateY(0)}
+  .zh{font-size:44px;line-height:1.1;color:var(--head);font-weight:600}
+  .py{font-size:18px;color:var(--accent-2)}
+  .en{font-size:24px;line-height:1.25;color:var(--head);font-weight:600}
+  .tap{margin-top:auto;font-size:11px;color:var(--dim);letter-spacing:.14em}
+
+  /* Mission field map */
+  .map-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+  .map{margin:0}
+  .map svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;overflow:visible}
+  .area{fill:rgba(255,122,61,.07);stroke:var(--accent);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+  html.fx .map:not(.in) .area{stroke-dashoffset:1;fill:rgba(255,122,61,0)}
+  html.fx .area{transition:stroke-dashoffset 2.4s cubic-bezier(.45,0,.2,1),fill 1s ease 1.6s}
+  .river{fill:none;stroke:#23324F;stroke-width:3;stroke-linecap:round}
+  .city circle{fill:var(--accent);transform-box:fill-box;transform-origin:center}
+  .city text{font-family:'JetBrains Mono',monospace;font-size:21px;letter-spacing:.06em;fill:#D3DAEA}
+  .city.ref circle{fill:#9AA6C2}.city.ref text{fill:#9AA6C2}
+  html.fx .city{opacity:0;transition:opacity .5s ease calc(1.2s + var(--i) * .22s)}
+  html.fx .map.in .city{opacity:1}
+  html.fx .map.in .city:not(.ref) circle{animation:pop .6s ease calc(1.2s + var(--i) * .22s) both}
+  .fine{margin:0;font-size:13px;color:var(--dim)}
+  .places{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .places li{font-size:12px;letter-spacing:.1em;padding:6px 10px;border:1px solid #2E3A55;border-radius:999px;color:#D3DAEA}
+
+  /* Pass it on: share button + QR code */
+  .share-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:40px;border-radius:24px}
+  .share-card h2{margin:0;font-size:clamp(36px,4.4vw,56px);line-height:1}
+  .share-btn{cursor:pointer;font-family:inherit}
+  .share-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+  .share-url{font-size:13px;color:var(--dim)}
+  .qr{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .qr svg{display:block;width:156px;height:156px;padding:12px;background:#fff;border-radius:14px}
+  .qr figcaption{font-size:11px;color:var(--dim);letter-spacing:.12em}
+
+  /* Easter egg: the rocket above the quote launches when tapped */
+  .launcher{display:inline-grid;place-items:center;width:64px;height:64px;padding:0;border:1px dashed transparent;border-radius:50%;background:none;cursor:pointer;transition:border-color .2s,background .2s}
+  .launcher:hover{border-color:rgba(255,122,61,.5);background:rgba(255,122,61,.06)}
+  .launcher:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .launcher.gone svg{opacity:0}
+  .flying{position:fixed;z-index:60;pointer-events:none;width:44px;height:44px}
+  .puff{position:fixed;z-index:59;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#FFD3B8,rgba(255,122,61,.0) 70%);pointer-events:none}
+  .egg-msg{min-height:20px;margin:0;font-size:13px;color:var(--accent-2);letter-spacing:.12em}
+  @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.6)}100%{transform:scale(1)}}
+
   @keyframes draw{to{stroke-dashoffset:0}}
   @keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
   @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
@@ -184,6 +263,8 @@
     .hero-inner{gap:var(--s4)}
   }
   @media (max-width:900px){
+    .today-grid{grid-template-columns:1fr}
+    .map-wrap{grid-template-columns:1fr;gap:32px}
     .hero-grid{grid-template-columns:1fr}
     .flight{max-width:560px}
     .stages{grid-template-columns:1fr;padding:0 0 0 34px;gap:16px}
@@ -194,6 +275,10 @@
     .stage::before{left:-27px;top:30px}
   }
   @media (max-width:560px){
+    .clock{font-size:56px}
+    .ticks .mid{display:none}
+    .share-card{grid-template-columns:1fr;padding:28px 22px}
+    .qr{display:none}
     section{padding:72px 16px}
     .hero{padding:24px 16px 72px}
     .topnav>.navlinks{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:8px}
@@ -209,6 +294,8 @@
     html.fx [data-reveal]{transform:translateY(20px)}
   }
   @media (prefers-reduced-motion:reduce){
+    .face{transition:none}
+    .flip .back{transform:none;opacity:0}.flip.on .back{opacity:1}.flip.on .front{transform:none;opacity:0}
     *,*::before,*::after{animation:none!important;transition:none!important}
     .trail{stroke-dashoffset:0}
     .stages .fill{transform:none!important}
@@ -304,6 +391,43 @@
 
 <main>
 <section>
+  <div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+    <div style="display:flex;flex-direction:column;gap:12px" data-reveal>
+      <p class="mono eyebrow">TODAY ON THE MISSION</p>
+      <h2 class="display h2">Live from Houston</h2>
+    </div>
+    <div class="card progress" data-reveal>
+      <div class="progress-top"><span class="mono stat-label">MISSION PROGRESS</span><span class="progress-read" id="progRead">Begins Dec 30, 2026 · about 730 days</span></div>
+      <div class="ptrack" id="progBar" role="progressbar" aria-label="Mission progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="pfill"></span>
+        <i class="tick" style="--at:0%"></i><i class="tick" style="--at:13.7%"></i><i class="tick" style="--at:50%"></i><i class="tick" style="--at:86.3%"></i><i class="tick" style="--at:100%"></i>
+      </div>
+      <div class="ticks mono" aria-hidden="true"><span style="--at:0%">DAY 1</span><span class="mid" style="--at:13.7%">DAY 100</span><span style="--at:50%">HALFWAY</span><span class="mid" style="--at:86.3%">100 LEFT</span><span style="--at:100%">HOME</span></div>
+    </div>
+    <div class="today-grid">
+      <div class="card" data-reveal style="--i:1">
+        <span class="mono stat-label">TIME IN HOUSTON</span>
+        <span class="display clock" id="hTime">Central Time</span>
+        <span class="stat-sub" id="hDay">Houston, Texas</span>
+        <p class="note" id="hNote">Weekly emails go out on Mondays.</p>
+      </div>
+      <div class="card" data-reveal style="--i:2">
+        <span class="mono stat-label">SCRIPTURE OF THE DAY</span>
+        <p class="scripture" id="scrText">Go ye into all the world, and preach the gospel to every creature.</p>
+        <span class="mono cite" id="scrRef">MARK 16:15</span>
+      </div>
+      <div class="card" data-reveal style="--i:3">
+        <span class="mono stat-label"><span lang="zh-Hans">中文</span> OF THE WEEK</span>
+        <button class="flip" id="zhCard" type="button" aria-pressed="false">
+          <span class="face front"><span class="zh" lang="zh-Hans" id="zhHan">你好</span><span class="py" id="zhPin">nǐ hǎo</span><span class="mono tap">TAP TO SEE THE MEANING</span></span>
+          <span class="face back" aria-live="polite"><span class="en" id="zhEn">Hello</span><span class="note" id="zhUse">The everyday greeting.</span><span class="mono tap">TAP TO FLIP BACK</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
     <div style="display:flex;flex-direction:column;gap:12px" data-reveal>
       <p class="mono eyebrow">FLIGHT PLAN</p>
@@ -316,6 +440,25 @@
       <div class="card stage" data-reveal style="--i:2"><span class="mono" style="color:var(--accent);letter-spacing:0">STAGE 03</span><h3>In orbit</h3><p>Serving across Katy, Cypress, Tomball, College Station and wherever I'm sent.</p></div>
       <div class="card stage" data-reveal style="--i:3"><span class="mono" style="color:var(--accent);letter-spacing:0">STAGE 04</span><h3>Return</h3><p>Coming home changed, and back to BYU to finish what I started.</p></div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap map-wrap">
+    <div style="display:flex;flex-direction:column;gap:20px" data-reveal>
+      <p class="mono eyebrow">THE MISSION FIELD</p>
+      <h2 class="display h2">Where I’m serving</h2>
+      <p style="margin:0;font-size:18px;line-height:1.65;color:var(--muted)">The Texas Houston West Mission runs from Katy and Cypress, west of Houston, up through Tomball, Magnolia, Brenham and Navasota to Bryan and College Station.</p>
+      <ul class="places mono"><li>KATY</li><li>CYPRESS</li><li>TOMBALL</li><li>MAGNOLIA</li><li>BRENHAM</li><li>NAVASOTA</li><li>BRYAN · COLLEGE STATION</li></ul>
+      <p class="fine">Simplified drawing. The boundary is approximate.</p>
+    </div>
+    <figure class="map" data-reveal>
+      <svg viewBox="140 120 720 990" role="img" aria-label="Simplified map of the Texas Houston West Mission, west and northwest of Houston, with Katy, Cypress, Tomball, Magnolia, Brenham, Navasota and College Station marked">
+        <path class="river" d="M150 300 C230 360 300 420 330 470 S420 560 450 640 S470 760 520 860 S600 980 640 1100"/>
+        <polygon class="area" pathLength="1" points="390,147 195,265 215,290 240,340 270,400 272,430 205,465 205,570 222,605 250,622 232,680 215,705 195,742 212,760 248,800 240,842 165,848 165,886 198,892 178,920 228,962 296,1045 262,1083 380,1010 440,942 505,902 560,896 640,880 650,850 710,830 702,790 676,786 680,760 670,705 655,680 630,632 625,602 586,602 575,412 470,426 466,466 450,462 445,420 420,330 405,252"/>
+        <g class="city" style="--i:0"><circle cx="375" cy="465" r="7"/><text x="391" y="472" text-anchor="start">COLLEGE STATION</text></g><g class="city" style="--i:1"><circle cx="480" cy="575" r="7"/><text x="496" y="582" text-anchor="start">NAVASOTA</text></g><g class="city" style="--i:2"><circle cx="360" cy="678" r="7"/><text x="376" y="685" text-anchor="start">BRENHAM</text></g><g class="city" style="--i:3"><circle cx="612" cy="655" r="7"/><text x="596" y="662" text-anchor="end">MAGNOLIA</text></g><g class="city" style="--i:4"><circle cx="667" cy="705" r="7"/><text x="651" y="712" text-anchor="end">TOMBALL</text></g><g class="city" style="--i:5"><circle cx="640" cy="760" r="7"/><text x="624" y="767" text-anchor="end">CYPRESS</text></g><g class="city" style="--i:6"><circle cx="585" cy="838" r="7"/><text x="569" y="845" text-anchor="end">KATY</text></g><g class="city ref" style="--i:7"><circle cx="768" cy="826" r="6"/><text x="782" y="833">HOUSTON</text></g>
+      </svg>
+    </figure>
   </div>
 </section>
 
@@ -337,6 +480,29 @@
 </section>
 
 <section>
+  <div class="wrap">
+    <div class="card share-card" data-reveal>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <p class="mono eyebrow">PASS IT ON</p>
+        <h2 class="display">Know someone who’d like to follow along?</h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:var(--muted)">Send them this page. On a phone, the button opens your share menu; on a computer, it copies the link.</p>
+        <div class="share-row">
+          <button class="btn ghost share-btn" id="shareBtn" type="button">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+            <span id="shareLabel">Share this page</span>
+          </button>
+          <span class="mono share-url">YITONGZ.COM/MISSION</span>
+        </div>
+      </div>
+      <figure class="qr">
+        <svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code for yitongz.com/mission"><path fill="#070B14" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM16 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM5 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM1 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM17 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM11 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM12 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM15 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1z"/></svg>
+        <figcaption class="mono">SCAN WITH YOUR PHONE</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="wrap" style="display:flex;flex-direction:column;gap:32px">
     <p class="mono eyebrow" data-reveal>MORE ABOUT ME</p>
     <div class="grid">
@@ -348,7 +514,8 @@
 
 <section style="padding:128px 24px 144px">
   <div style="max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:24px;align-items:center;text-align:center">
-    <svg class="rocket-up" data-reveal aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FF7A3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 2.5 4.5 6 4.5 10.5L12 17l-4.5-4.5C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.8"/><path d="M7.5 12.5 5 15l2.5 1M16.5 12.5 19 15l-2.5 1M10 19l2 3 2-3"/></svg>
+    <button class="launcher" id="launcher" type="button" aria-label="Launch the rocket"><svg class="rocket-up" data-reveal aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FF7A3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 2.5 4.5 6 4.5 10.5L12 17l-4.5-4.5C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.8"/><path d="M7.5 12.5 5 15l2.5 1M16.5 12.5 19 15l-2.5 1M10 19l2 3 2-3"/></svg></button>
+    <p class="mono egg-msg" id="eggMsg" aria-live="polite"></p>
     <p class="display quote" style="margin:0;font-size:clamp(36px,5vw,56px);line-height:1.1">“Go ye therefore, and teach all nations.”</p>
     <p class="mono" style="margin:0;font-size:14px;color:#9AA6C2">MATTHEW 28:19</p>
   </div>
@@ -474,6 +641,159 @@
       var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
       Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 900); })]).then(function () { requestAnimationFrame(start); });
     }
+
+
+    // ---- Today on the mission ----
+    var tz = 'America/Chicago';
+    var houstonParts = function (d) {
+      var o = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit', weekday: 'long', hour12: false }).formatToParts(d)
+        .forEach(function (x) { o[x.type] = x.value; });
+      return o;
+    };
+    var hTime = document.getElementById('hTime'), hDay = document.getElementById('hDay'), hNote = document.getElementById('hNote');
+    var tick = function () {
+      var d = new Date(), o = houstonParts(d);
+      var t = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(d);
+      var m = t.match(/^(.*) (AM|PM)$/);
+      hTime.innerHTML = m ? m[1] + '<small>' + m[2] + '</small>' : t;
+      hDay.textContent = o.weekday + ' · Central Time';
+      var h = (+o.hour) % 24, mins = h * 60 + (+o.minute), n = d.getTime(), note;
+      if (n < launch) note = 'My weekly emails go out on Mondays.';
+      else if (n < landing) note = 'I’m at the Provo MTC until <b>January 19, 2027</b>.';
+      else if (mins >= 22 * 60 + 30 || mins < 6 * 60 + 30) note = 'It’s late in Houston, so I’m <b>probably asleep</b>.';
+      else if (o.weekday === 'Monday') note = 'It’s Monday: <b>my weekly email goes out today</b>.';
+      else if (mins < 10 * 60) note = 'Morning in Houston: <b>probably studying</b> before the day starts.';
+      else note = 'Daytime in Houston: <b>probably out teaching and serving</b>.';
+      hNote.innerHTML = note;
+    };
+    tick(); setInterval(tick, 20000);
+
+    // Mission progress: about 730 days from Dec 30, 2026.
+    var total = 730, bar = document.getElementById('progBar'), read = document.getElementById('progRead');
+    var dayN = Math.floor((now - launch) / day) + 1, pct;
+    if (now < launch) { pct = 0; read.textContent = 'Begins Dec 30, 2026 · about 730 days'; }
+    else if (now >= home) { pct = 100; read.textContent = 'Mission complete · 2026–2028'; }
+    else { pct = Math.min(100, dayN / total * 100); read.textContent = 'Day ' + dayN + ' of about ' + total + ' · ' + Math.round(pct) + '%'; }
+    bar.style.setProperty('--pct', pct + '%'); bar.setAttribute('aria-valuenow', Math.round(pct));
+    var marks = [1, 100, 365, 630, 730];
+    document.querySelectorAll('.tick').forEach(function (t, i) { if (now >= launch && (now >= home || dayN >= marks[i])) t.classList.add('done'); });
+    document.querySelectorAll('.ticks span').forEach(function (t, i) { if (now >= launch && (now >= home || dayN >= marks[i])) t.classList.add('done'); });
+
+    // Scripture of the day (changes at midnight in Houston).
+    var verses = [
+      ['Go ye into all the world, and preach the gospel to every creature.', 'MARK 16:15'],
+      ['For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.', 'JOHN 3:16'],
+      ['A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.', 'JOHN 13:34'],
+      ['Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.', 'JOHN 14:27'],
+      ['Trust in the Lord with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.', 'PROVERBS 3:5–6'],
+      ['I can do all things through Christ which strengtheneth me.', 'PHILIPPIANS 4:13'],
+      ['Come unto me, all ye that labour and are heavy laden, and I will give you rest.', 'MATTHEW 11:28'],
+      ['Be strong and of a good courage; be not afraid, neither be thou dismayed: for the Lord thy God is with thee whithersoever thou goest.', 'JOSHUA 1:9'],
+      ['Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.', 'MATTHEW 5:16'],
+      ['We love him, because he first loved us.', '1 JOHN 4:19'],
+      ['I will go and do the things which the Lord hath commanded, for I know that the Lord giveth no commandments unto the children of men, save he shall prepare a way for them that they may accomplish the thing which he commandeth them.', '1 NEPHI 3:7'],
+      ['When ye are in the service of your fellow beings ye are only in the service of your God.', 'MOSIAH 2:17'],
+      ['By small and simple things are great things brought to pass.', 'ALMA 37:6'],
+      ['Wherefore, ye must press forward with a steadfastness in Christ, having a perfect brightness of hope, and a love of God and of all men.', '2 NEPHI 31:20'],
+      ['Adam fell that men might be; and men are, that they might have joy.', '2 NEPHI 2:25'],
+      ['Remember that it is upon the rock of our Redeemer, who is Christ, the Son of God, that ye must build your foundation.', 'HELAMAN 5:12'],
+      ['Remember the worth of souls is great in the sight of God.', 'D&C 18:10'],
+      ['I will go before your face. I will be on your right hand and on your left, and my Spirit shall be in your hearts, and mine angels round about you, to bear you up.', 'D&C 84:88']
+    ];
+    var hp = houstonParts(new Date());
+    var dayIndex = Math.floor(Date.UTC(+hp.year, +hp.month - 1, +hp.day) / day);
+    var v = verses[dayIndex % verses.length];
+    document.getElementById('scrText').textContent = v[0];
+    document.getElementById('scrRef').textContent = v[1];
+
+    // Chinese of the week (changes every Monday).
+    var words = [
+      ['你好', 'nǐ hǎo', 'Hello', 'The everyday greeting.'],
+      ['谢谢', 'xièxie', 'Thank you', 'Say it often.'],
+      ['不客气', 'bú kèqi', 'You’re welcome', 'The reply to “thank you.”'],
+      ['很高兴认识你', 'hěn gāoxìng rènshi nǐ', 'Nice to meet you', 'For first meetings.'],
+      ['你吃了吗？', 'nǐ chī le ma?', 'Have you eaten?', 'A friendly way to say hello.'],
+      ['朋友', 'péngyou', 'Friend', ''],
+      ['家人', 'jiārén', 'Family', ''],
+      ['加油', 'jiāyóu', 'You can do it!', 'Cheering someone on.'],
+      ['没关系', 'méi guānxi', 'It’s okay', 'No worries, no problem.'],
+      ['慢慢来', 'mànmàn lái', 'Take your time', 'No rush.'],
+      ['欢迎', 'huānyíng', 'Welcome', ''],
+      ['平安', 'píng’ān', 'Peace; safe and well', ''],
+      ['一路平安', 'yílù píng’ān', 'Have a safe trip', 'Said to someone setting out.'],
+      ['耶稣基督', 'Yēsū Jīdū', 'Jesus Christ', ''],
+      ['天父爱你', 'Tiānfù ài nǐ', 'Heavenly Father loves you', ''],
+      ['祈祷', 'qídǎo', 'Prayer; to pray', ''],
+      ['信心', 'xìnxīn', 'Faith', ''],
+      ['祝福', 'zhùfú', 'Blessing', ''],
+      ['回头见', 'huítóu jiàn', 'See you later', '']
+    ];
+    var weekIndex = Math.max(0, Math.floor((dayIndex - Math.floor(Date.UTC(2026, 11, 28) / day)) / 7));
+    var w = words[((weekIndex % words.length) + words.length) % words.length];
+    document.getElementById('zhHan').textContent = w[0];
+    document.getElementById('zhPin').textContent = w[1];
+    document.getElementById('zhEn').textContent = w[2];
+    document.getElementById('zhUse').textContent = w[3];
+    var card = document.getElementById('zhCard');
+    card.setAttribute('aria-label', w[0] + ', ' + w[1] + '. Show the meaning');
+    card.addEventListener('click', function () {
+      var on = card.classList.toggle('on');
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    // ---- Pass it on ----
+    var shareBtn = document.getElementById('shareBtn'), shareLabel = document.getElementById('shareLabel');
+    var shareUrl = 'https://yitongz.com/mission/';
+    var flash = function (msg) { shareLabel.textContent = msg; setTimeout(function () { shareLabel.textContent = 'Share this page'; }, 2400); };
+    shareBtn.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({ title: 'Houston, We Have a Mission', text: 'Follow Elder Yitong “Toby” Zheng’s mission in Houston.', url: shareUrl }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(function () { flash('Link copied'); }, function () { flash('yitongz.com/mission'); });
+      } else { flash('yitongz.com/mission'); }
+    });
+
+    // ---- Easter egg: launch the rocket ----
+    var launcher = document.getElementById('launcher'), egg = document.getElementById('eggMsg'), launches = 0, busy = false;
+    launcher.addEventListener('click', function () {
+      if (busy) return;
+      launches++;
+      var icon = launcher.querySelector('svg');
+      if (reduce || !Element.prototype.animate) {
+        egg.textContent = 'LIFTOFF!';
+        setTimeout(function () { egg.textContent = ''; }, 1800);
+        return;
+      }
+      busy = true;
+      var r = icon.getBoundingClientRect();
+      var ship = icon.cloneNode(true); ship.classList.add('flying'); ship.style.left = r.left + 'px'; ship.style.top = r.top + 'px';
+      document.body.appendChild(ship); launcher.classList.add('gone');
+      egg.textContent = launches === 1 ? 'T–3… 2… 1… LIFTOFF!' : launches < 5 ? 'LIFTOFF #' + launches + '!' : 'YOU REALLY LIKE ROCKETS.';
+      var dist = r.top + 160, start = performance.now(), dur = 1700;
+      ship.animate([
+        { transform: 'translate(0,0) rotate(0)' },
+        { transform: 'translate(-3px,4px) rotate(-2deg)', offset: .08 },
+        { transform: 'translate(3px,2px) rotate(2deg)', offset: .16 },
+        { transform: 'translate(0,-' + dist + 'px) rotate(0)' }
+      ], { duration: dur, easing: 'cubic-bezier(.55,0,.75,.2)', fill: 'forwards' });
+      var smoke = setInterval(function () {
+        var k = Math.min(1, (performance.now() - start) / dur);
+        if (k < .14) return;
+        var e = (k - .14) / .86, y = r.top + r.height * .9 - dist * Math.pow(e, 2.2);
+        var p = document.createElement('i'); p.className = 'puff';
+        p.style.left = (r.left + r.width / 2 - 5 + (Math.random() * 10 - 5)) + 'px'; p.style.top = y + 'px';
+        document.body.appendChild(p);
+        p.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'translate(' + (Math.random() * 30 - 15) + 'px,24px) scale(4)', opacity: 0 }], { duration: 900, easing: 'ease-out' }).onfinish = function () { p.remove(); };
+      }, 40);
+      setTimeout(function () {
+        clearInterval(smoke); ship.remove();
+        launcher.classList.remove('gone');
+        icon.animate([{ transform: 'translateY(30px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(.16,1,.3,1)' });
+        busy = false;
+        setTimeout(function () { egg.textContent = ''; }, 1600);
+      }, dur + 100);
+    });
 
     // Phone: show the photos button at the bottom once the hero buttons scroll away.
     var dock = document.getElementById('dock'), link = dock.querySelector('a');
