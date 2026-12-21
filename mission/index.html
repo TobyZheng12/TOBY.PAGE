@@ -10,39 +10,72 @@
 <meta name="description" content="Elder Yitong “Toby” Zheng — Texas Houston West Mission. Photos, weekly updates and the whole journey.">
 <meta property="og:title" content="Houston, We Have a Mission">
 <meta property="og:description" content="Follow Elder Yitong “Toby” Zheng’s mission in the Texas Houston West Mission.">
+<script>
+  // Opening animation: only on a fresh visit to the top of the page, never with reduced motion.
+  (function () {
+    try {
+      var d = document.documentElement, n = performance.getEntriesByType('navigation')[0];
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash || (n && n.type === 'back_forward')) return;
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      d.classList.add('intro');
+      setTimeout(function () { d.classList.remove('intro', 'intro-ready', 'intro-fly'); }, 5000); // safety net
+    } catch (e) {}
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   /* Tokens: decided once, used everywhere on this page */
   :root{--bg:#070B14;--panel:#0C1220;--line:#1B2335;--line2:#222C42;--text:#E8ECF6;--head:#F4F6FB;--muted:#B7C0D6;--dim:#8D99B5;--accent:#FF7A3D;--accent-2:#FFB08A;--ink:#0A0F1C;--green:#3DDC97;
-        --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:72px;--s7:96px;--r:16px}
+        --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:72px;--s7:96px;--r:16px;--p:0}
   *{box-sizing:border-box}
   html{color-scheme:dark}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:var(--accent)} a:hover{color:var(--accent-2)}
   a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .wrap{max-width:1180px;margin:0 auto}
   .mono{font-family:'JetBrains Mono',monospace;letter-spacing:.16em;font-size:13px}
   .display{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;color:var(--head)}
-  .stars{background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 32%,#cfd8ff 50%,transparent 51%),radial-gradient(1px 1px at 88% 46%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 64%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 62% 74%,#cfd8ff 50%,transparent 51%),radial-gradient(1px 1px at 6% 88%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 94% 84%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 34% 8%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 54% 54%,#fff 50%,transparent 51%);background-size:520px 520px}
-  section{padding:var(--s7) var(--s3);border-bottom:1px solid var(--line)}
+  section{padding:var(--s7) var(--s3)}
   .eyebrow{margin:0;color:var(--accent);letter-spacing:.2em}
   .h2{margin:0;font-size:clamp(44px,6vw,72px);line-height:1}
+
+  /* One sky for the whole page: two star layers drift at different speeds, a warm horizon rises near the end */
+  .sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .sky i{position:absolute;left:0;right:0;top:0;will-change:transform}
+  .sky .l1{height:calc(100% + 520px);background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 32%,#cfd8ff 50%,transparent 51%),radial-gradient(1px 1px at 88% 46%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 64%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 62% 74%,#cfd8ff 50%,transparent 51%),radial-gradient(1px 1px at 6% 88%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 94% 84%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 34% 8%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 54% 54%,#fff 50%,transparent 51%);background-size:520px 520px}
+  .sky .l2{height:calc(100% + 380px);opacity:.55;background-image:radial-gradient(1px 1px at 30% 20%,#9fb0d8 50%,transparent 51%),radial-gradient(1px 1px at 70% 60%,#9fb0d8 50%,transparent 51%),radial-gradient(1px 1px at 10% 70%,#9fb0d8 50%,transparent 51%),radial-gradient(1px 1px at 85% 25%,#9fb0d8 50%,transparent 51%),radial-gradient(1px 1px at 50% 90%,#9fb0d8 50%,transparent 51%);background-size:380px 380px}
+  .sky .glow{inset:auto 0 0 0;height:70vh;background:radial-gradient(90% 100% at 50% 100%,rgba(255,122,61,.20),rgba(255,122,61,.06) 45%,transparent 70%);opacity:calc(var(--p) * var(--p))}
+  .sky .haze{inset:0;height:100%;background:radial-gradient(70% 50% at 70% 10%,rgba(60,90,170,.16),transparent 70%)}
+
+  /* Scroll progress: a rail with a descending rocket on wide screens, a thin bar on phones */
+  .bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:40;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform-origin:left;transform:scaleX(var(--p));pointer-events:none}
+  .rail{display:none}
+  @media (min-width:1320px){
+    .bar{display:none}
+    .rail{display:block;position:fixed;right:28px;top:18vh;bottom:18vh;width:56px;z-index:20;pointer-events:none}
+    .rail .track,.rail .fill{position:absolute;left:27px;top:22px;bottom:22px;width:2px;border-radius:2px}
+    .rail .track{background:repeating-linear-gradient(to bottom,#2E3A55 0 3px,transparent 3px 9px)}
+    .rail .fill{background:linear-gradient(to bottom,#9AA6C2,var(--accent));transform-origin:top;transform:scaleY(var(--p))}
+    .rail .tag{position:absolute;left:0;width:56px;text-align:center;font-size:10px;letter-spacing:.14em;color:var(--dim)}
+    .rail .tag.top{top:0}.rail .tag.bot{bottom:0;color:var(--accent-2)}
+    .rail .ship{position:absolute;left:17px;top:calc(22px + (100% - 44px) * var(--p) - 11px);width:22px;height:22px}
+  }
 
   /* Buttons: one primary (filled) per screen, the rest outlined */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s}
   .cta{background:var(--accent);color:var(--ink)} .cta:hover{background:#FF9156;color:var(--ink)}
   .cta-xl{min-height:68px;padding:0 34px;font-size:19px;white-space:nowrap;box-shadow:0 10px 32px -10px rgba(255,122,61,.65)}
   .cta-xl:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(255,122,61,.8)}
-  .ghost{border:1.5px solid #3A4660;color:var(--text);font-weight:600}.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .ghost{border:1.5px solid #3A4660;color:var(--text);font-weight:600;background:rgba(7,11,20,.4)}.ghost:hover{border-color:var(--accent);color:var(--accent)}
 
-  .card{border:1px solid var(--line2);border-radius:var(--r);padding:28px;background:var(--panel);display:flex;flex-direction:column;gap:12px}
+  .card{border:1px solid var(--line2);border-radius:var(--r);padding:28px;background:rgba(12,18,32,.88);backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:12px}
   .card h3{margin:0;font-size:22px;color:var(--head)} .card p{margin:0;font-size:16px;line-height:1.6;color:#A9B3CA}
   a.card{text-decoration:none;transition:border-color .2s,transform .2s}
   a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-  .stats>div{background:var(--panel);padding:24px 28px;display:flex;flex-direction:column;gap:8px}
+  .stats>div{background:rgba(12,18,32,.92);padding:24px 28px;display:flex;flex-direction:column;gap:8px}
   .stat-label{font-size:12px;color:var(--dim)}
   .stat-big{font-size:20px;font-weight:600;color:var(--head)}
   .stat-sub{font-size:15px;color:#9AA6C2}
@@ -50,19 +83,20 @@
   /* Menu: tappable pills (44px) */
   .topnav{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:space-between;align-items:center}
   .status{display:flex;align-items:center;gap:12px;color:#9AA6C2}
-  .status i{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:ping 2.4s infinite}
+  .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--green);animation:ping 2.4s infinite}
   .navlinks{display:flex;gap:10px}
   .navlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #2E3A55;border-radius:999px;background:rgba(12,18,32,.7);color:#D3DAEA;text-decoration:none;letter-spacing:.14em;white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
   .navlinks a:hover{border-color:var(--accent);color:var(--accent)}
   .navlinks a.hot{border-color:rgba(255,122,61,.55);color:var(--accent-2)}
   .navlinks a.hot:hover{background:var(--accent);border-color:var(--accent);color:var(--ink)}
 
-  /* Hero: words on the left, the flight path on the right */
-  .hero{padding:32px var(--s3) var(--s7);border-bottom:1px solid var(--line)}
+  /* Hero */
+  .hero{padding:32px var(--s3) var(--s7)}
   .hero-inner{display:flex;flex-direction:column;gap:var(--s5)}
   .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--s5);align-items:center}
-  .hero-copy{display:flex;flex-direction:column;gap:var(--s3)}
-  .hero h1{margin:0;font-size:clamp(64px,7.6vw,120px);line-height:.9}
+  .hero-copy{display:flex;flex-direction:column;gap:var(--s3);align-items:flex-start}
+  .live{display:inline-flex;align-items:center;gap:10px;min-height:36px;padding:0 16px 0 12px;border:1px solid rgba(61,220,151,.35);border-radius:999px;background:rgba(61,220,151,.08);color:#BFF3DC;font-size:12px;letter-spacing:.14em;transform-origin:center}
+  .hero h1{margin:0;width:fit-content;font-size:clamp(64px,7.6vw,120px);line-height:.9;transform-origin:center;will-change:transform}
   .ref{display:flex;align-items:flex-start;gap:10px;margin:-6px 0 0;font-size:14px;line-height:1.5;color:var(--dim);max-width:520px}
   .ref b{flex:none;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:11px;letter-spacing:.16em;color:var(--ink);background:#9AA6C2;border-radius:4px;padding:3px 6px;margin-top:1px}
   .lede{margin:0;font-size:clamp(18px,2vw,21px);line-height:1.55;color:var(--muted);max-width:620px}
@@ -70,7 +104,7 @@
   .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-top:4px}
   .hint{margin:-8px 0 0;font-size:14px;color:var(--dim)}
 
-  .flight{position:relative;border:1px solid var(--line2);border-radius:20px;background:radial-gradient(120% 90% at 50% 0%,#14203A 0%,var(--panel) 60%);padding:var(--s3);overflow:hidden}
+  .flight{position:relative;margin:0;border:1px solid var(--line2);border-radius:20px;background:radial-gradient(120% 90% at 50% 0%,#14203A 0%,var(--panel) 60%);padding:var(--s3);overflow:hidden}
   .flight-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--dim)}
   .flight-head span:last-child{color:var(--accent-2)}
   .flight svg{display:block;width:100%;height:auto;margin:8px 0 4px;overflow:visible}
@@ -87,9 +121,41 @@
   .ends .city{white-space:nowrap;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1;color:var(--head);letter-spacing:.02em}
   .ends .when{font-size:13px;color:#9AA6C2}
 
+  /* Flight plan: a trajectory line links the four stages and lights up as you arrive */
+  .stages{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:34px}
+  .stages::before,.stages .fill{content:"";position:absolute;left:0;right:0;top:12px;height:2px;border-radius:2px}
+  .stages::before{background:repeating-linear-gradient(90deg,#2E3A55 0 4px,transparent 4px 10px)}
+  .stages .fill{background:linear-gradient(90deg,#9AA6C2,var(--accent));transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.45,0,.2,1) .2s}
+  .stages.in .fill{transform:scaleX(1)}
+  .stage{position:relative}
+  .stage::before{content:"";position:absolute;left:26px;top:-29px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid #3A4660;transition:background .4s,border-color .4s,box-shadow .4s;transition-delay:calc(.3s + var(--i) * .35s)}
+  .stages.in .stage::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px rgba(255,122,61,.15)}
+  .stage .now{align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;padding:4px 8px;border-radius:999px;background:var(--accent);color:var(--ink)}
+  .stage.current{border-color:rgba(255,122,61,.6)}
+
+  .quote .w{display:inline-block}
+
+  /* Scroll reveals (only when JS is running and motion is welcome) */
+  html.fx [data-reveal]{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 90ms)}
+  html.fx [data-reveal].in{opacity:1;transform:none}
+  html.fx .quote .w{opacity:.12;transform:translateY(10px);transition:opacity .5s,transform .5s;transition-delay:calc(var(--i) * 70ms)}
+  html.fx .quote.in .w{opacity:1;transform:none}
+  html.fx .rocket-up{transition:transform 1.6s cubic-bezier(.5,0,.2,1) .3s}
+  html.fx .rocket-up:not(.in){transform:translateY(40px)}
+
   /* Load-in: words arrive in order (skipped for reduced motion) */
   .rise{animation:rise .7s cubic-bezier(.16,1,.3,1) both}
   .d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.2s}.d4{animation-delay:.28s}.d5{animation-delay:.36s}.d6{animation-delay:.44s}
+
+  /* Opening: the headline starts huge in the middle of the screen, then settles top-left */
+  html.intro .rise:not(h1):not(.live){animation:none;opacity:0}
+  html.intro .hero h1,html.intro .hero .live{animation:none;opacity:0}
+  html.intro.intro-ready .hero h1,html.intro.intro-ready .hero .live{opacity:1;transition:opacity .6s ease}
+  html.intro-fly .hero h1,html.intro-fly .hero .live{transition:transform 1.05s cubic-bezier(.76,0,.24,1),opacity .6s}
+  html.intro .trail,html.intro .pulse{animation:none}
+  html.intro .bar,html.intro .rail{opacity:0}
+  html.intro .dock{visibility:hidden!important;opacity:0!important}
+  .bar,.rail{transition:opacity .6s}
 
   /* Phone: the photos button follows your thumb once the hero scrolls away */
   .dock{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:none}
@@ -122,8 +188,16 @@
   @media (max-width:900px){
     .hero-grid{grid-template-columns:1fr}
     .flight{max-width:560px}
+    .stages{grid-template-columns:1fr;padding:0 0 0 34px;gap:16px}
+    .stages::before,.stages .fill{left:12px;right:auto;top:0;bottom:0;width:2px;height:auto}
+    .stages::before{background:repeating-linear-gradient(180deg,#2E3A55 0 4px,transparent 4px 10px)}
+    .stages .fill{transform-origin:top;transform:scaleY(0)}
+    .stages.in .fill{transform:scaleY(1)}
+    .stage::before{left:-27px;top:30px}
   }
   @media (max-width:560px){
+    section{padding:72px 16px}
+    .hero{padding:24px 16px 72px}
     .topnav>.navlinks{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:8px}
     .navlinks a{padding:0 4px;font-size:12px;letter-spacing:.08em}
     .hero-inner{gap:var(--s4)}
@@ -133,20 +207,32 @@
     .flight{padding:18px}
     .ends .city{font-size:22px}
     .ends .when{font-size:12px}
+    .live{font-size:11px;letter-spacing:.1em}
+    html.fx [data-reveal]{transform:translateY(20px)}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .trail{stroke-dashoffset:0}
+    .stages .fill{transform:none!important}
     ::view-transition-old(root),::view-transition-new(root){animation:none!important}
   }
 </style>
 </head>
 <body>
 
-<header class="hero stars">
+<div class="sky" aria-hidden="true"><i class="haze"></i><i class="l2"></i><i class="l1"></i><i class="glow"></i></div>
+<div class="bar" aria-hidden="true"></div>
+<div class="rail" aria-hidden="true">
+  <span class="mono tag top">PROVO</span>
+  <span class="track"></span><span class="fill"></span>
+  <svg class="ship" viewBox="-12 -12 24 24"><g transform="rotate(90)"><path d="M-9 -3.4 1.5 -3.4C6 -3.4 9 -1.4 10.5 0 9 1.4 6 3.4 1.5 3.4L-9 3.4Z" fill="#F4F6FB"/><path d="M-6.5 -3.4-10-7.5-3-3.4ZM-6.5 3.4-10 7.5-3 3.4Z" fill="#FF7A3D"/><path d="M-9 -2-15 0-9 2Z" fill="#FFB08A"/></g></svg>
+  <span class="mono tag bot">HOUSTON</span>
+</div>
+
+<header class="hero">
   <div class="wrap hero-inner">
-    <nav class="topnav" aria-label="Primary">
-      <div class="mono status"><i aria-hidden="true"></i>MISSION CONTROL · LIVE</div>
+    <nav class="topnav rise d1" aria-label="Primary">
+      <div class="mono status"><span class="dot" aria-hidden="true"></span>MISSION CONTROL · LIVE</div>
       <div class="mono navlinks">
         <a href="/">HOME</a>
         <a href="/#story">MY STORY</a>
@@ -156,6 +242,7 @@
 
     <div class="hero-grid">
       <div class="hero-copy">
+        <p class="mono live rise d1" id="liveChip" style="margin:0"><span class="dot" aria-hidden="true"></span><span id="liveText">SERVING · TEXAS HOUSTON WEST MISSION</span></p>
         <p class="mono eyebrow rise d1" style="font-size:15px">ELDER YITONG “TOBY” ZHENG · 郑长老</p>
         <h1 class="display rise d2">Houston,<br>we have<br>a mission.</h1>
         <p class="ref rise d3"><b>THE REFERENCE</b><span>A play on the famous Apollo 13 line, “Houston, we have a problem.”</span></p>
@@ -170,7 +257,7 @@
         <p class="hint rise d6">Opens my Google Photos album. New pictures are added as they come in.</p>
       </div>
 
-      <figure class="flight rise d4" style="margin:0" aria-labelledby="flight-cap">
+      <figure class="flight rise d4" aria-labelledby="flight-cap">
         <div class="mono flight-head"><span>FLIGHT PATH</span><span id="phase">PRE-LAUNCH</span></div>
         <svg id="flightSvg" viewBox="0 0 400 230" role="img" aria-label="A rocket flies along a dotted path from Provo, Utah to Houston, Texas">
           <circle class="twinkle" cx="40" cy="40" r="1.4"/><circle class="twinkle" cx="120" cy="22" r="1.1"/><circle class="twinkle" cx="300" cy="30" r="1.5"/><circle class="twinkle" cx="370" cy="80" r="1.1"/><circle class="twinkle" cx="210" cy="140" r="1.2"/><circle class="twinkle" cx="70" cy="120" r="1"/>
@@ -180,7 +267,7 @@
           <circle class="pulse" cx="360" cy="190" r="9"/>
           <circle class="pin" cx="360" cy="190" r="7"/>
           <g id="rocket" opacity="0">
-            <g transform="rotate(0)">
+            <g>
               <path d="M-14 -5 2 -5 C9 -5 14 -2 16 0 14 2 9 5 2 5 L-14 5Z" fill="#F4F6FB"/>
               <circle cx="3" cy="0" r="2.2" fill="#0C1220"/>
               <path d="M-10 -5 -15 -11 -5 -5ZM-10 5 -15 11 -5 5Z" fill="#FF7A3D"/>
@@ -218,30 +305,32 @@
   </div>
 </header>
 
+<main>
 <section>
   <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
-    <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:12px" data-reveal>
       <p class="mono eyebrow">FLIGHT PLAN</p>
       <h2 class="display h2">The mission, stage by stage</h2>
     </div>
-    <div class="grid">
-      <div class="card"><span class="mono" style="color:var(--accent);letter-spacing:0">STAGE 01</span><h3>Ignition</h3><p>Missionary Training Center in Provo. Learning, praying and getting ready to go.</p></div>
-      <div class="card"><span class="mono" style="color:var(--accent);letter-spacing:0">STAGE 02</span><h3>Touchdown</h3><p>Landing in Houston and meeting President and Sister Fife and the first companion.</p></div>
-      <div class="card"><span class="mono" style="color:var(--accent);letter-spacing:0">STAGE 03</span><h3>In orbit</h3><p>Serving across Katy, Cypress, Tomball, College Station and wherever I'm sent.</p></div>
-      <div class="card"><span class="mono" style="color:var(--accent);letter-spacing:0">STAGE 04</span><h3>Return</h3><p>Coming home changed, and back to BYU to finish what I started.</p></div>
+    <div class="stages" data-reveal-group>
+      <span class="fill" aria-hidden="true"></span>
+      <div class="card stage" data-reveal style="--i:0"><span class="mono" style="color:var(--accent);letter-spacing:0">STAGE 01</span><h3>Ignition</h3><p>Missionary Training Center in Provo. Learning, praying and getting ready to go.</p></div>
+      <div class="card stage" data-reveal style="--i:1"><span class="mono" style="color:var(--accent);letter-spacing:0">STAGE 02</span><h3>Touchdown</h3><p>Landing in Houston and meeting President and Sister Fife and the first companion.</p></div>
+      <div class="card stage" data-reveal style="--i:2"><span class="mono" style="color:var(--accent);letter-spacing:0">STAGE 03</span><h3>In orbit</h3><p>Serving across Katy, Cypress, Tomball, College Station and wherever I'm sent.</p></div>
+      <div class="card stage" data-reveal style="--i:3"><span class="mono" style="color:var(--accent);letter-spacing:0">STAGE 04</span><h3>Return</h3><p>Coming home changed, and back to BYU to finish what I started.</p></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-    <div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
+    <div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px" data-reveal>
       <p class="mono eyebrow">TRANSMISSIONS</p>
       <h2 class="display h2">Weekly updates from the field</h2>
       <p style="margin:0;font-size:18px;line-height:1.65;color:var(--muted);max-width:600px">I send an email every Monday with stories, lessons and the best photos of the week. The album updates as new pictures come in. Want to be on the list? Send me a note.</p>
       <p style="margin:4px 0 0"><a class="btn ghost" href="mailto:yitong.zheng@missionary.org?subject=Please%20add%20me%20to%20your%20Monday%20emails">Join my Monday emails</a></p>
     </div>
-    <div class="card" style="flex:1 1 340px;min-width:0;border-radius:20px;padding:32px;gap:16px">
+    <div class="card" data-reveal style="--i:2;flex:1 1 340px;min-width:0;border-radius:20px;padding:32px;gap:16px">
       <span class="mono stat-label">MISSIONARY EMAIL</span>
       <a href="mailto:yitong.zheng@missionary.org" style="font-size:20px;font-weight:600;color:var(--head);text-decoration:none;overflow-wrap:anywhere">yitong.zheng@<wbr>missionary.org</a>
       <span class="mono stat-label" style="margin-top:8px">PHOTO ALBUM</span>
@@ -252,21 +341,22 @@
 
 <section>
   <div class="wrap" style="display:flex;flex-direction:column;gap:32px">
-    <p class="mono eyebrow">MORE ABOUT ME</p>
+    <p class="mono eyebrow" data-reveal>MORE ABOUT ME</p>
     <div class="grid">
-      <a class="card" href="/#story"><h3>My story →</h3><p>How a kid from China ended up at BYU, and how I found the gospel.</p></a>
-      <a class="card" href="/#mentor"><h3>Would you be my mentor? →</h3><p>I love being mentored. I’d love to hear what you’ve learned about faith, life or work.</p></a>
+      <a class="card" href="/#story" data-reveal style="--i:1"><h3>My story →</h3><p>How a kid from China ended up at BYU, and how I found the gospel.</p></a>
+      <a class="card" href="/#mentor" data-reveal style="--i:2"><h3>Would you be my mentor? →</h3><p>I love being mentored. I’d love to hear what you’ve learned about faith, life or work.</p></a>
     </div>
   </div>
 </section>
 
-<section class="stars" style="padding:112px 24px">
+<section style="padding:128px 24px 144px">
   <div style="max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:24px;align-items:center;text-align:center">
-    <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FF7A3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 2.5 4.5 6 4.5 10.5L12 17l-4.5-4.5C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.8"/><path d="M7.5 12.5 5 15l2.5 1M16.5 12.5 19 15l-2.5 1M10 19l2 3 2-3"/></svg>
-    <p class="display" style="margin:0;font-size:clamp(36px,5vw,56px);line-height:1.1">“Go ye therefore, and teach all nations.”</p>
+    <svg class="rocket-up" data-reveal aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FF7A3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 2.5 4.5 6 4.5 10.5L12 17l-4.5-4.5C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.8"/><path d="M7.5 12.5 5 15l2.5 1M16.5 12.5 19 15l-2.5 1M10 19l2 3 2-3"/></svg>
+    <p class="display quote" style="margin:0;font-size:clamp(36px,5vw,56px);line-height:1.1">“Go ye therefore, and teach all nations.”</p>
     <p class="mono" style="margin:0;font-size:14px;color:#9AA6C2">MATTHEW 28:19</p>
   </div>
 </section>
+</main>
 
 <footer id="pageFoot" style="padding:32px 24px">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:var(--dim)">
@@ -284,43 +374,115 @@
 
 <script>
   (function () {
-    // Countdown before Dec 30, 2026; mission clock during; a fixed label after.
+    var html = document.documentElement;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Where the mission stands today: countdown, status chip, flight phase, current stage.
     var launch = new Date('2026-12-30T12:00:00-07:00').getTime();
     var landing = new Date('2027-01-19T00:00:00-06:00').getTime();
     var home = new Date('2029-01-01T00:00:00-06:00').getTime();
     var day = 86400000, now = Date.now();
-    var label = document.getElementById('statusLabel');
-    var value = document.getElementById('statusValue');
-    var phase = document.getElementById('phase');
+    var label = document.getElementById('statusLabel'), value = document.getElementById('statusValue');
+    var phase = document.getElementById('phase'), live = document.getElementById('liveText');
+    var stages = document.querySelectorAll('.stage'), current = -1, tag = '';
     if (now >= home) {
       label.textContent = 'MISSION'; value.textContent = '2026–2028'; phase.textContent = 'MISSION COMPLETE';
+      live.textContent = 'SERVED 2026–2028 · TEXAS HOUSTON WEST'; current = 3; tag = 'DONE';
     } else if (now < launch) {
       var d = Math.ceil((launch - now) / day);
-      label.textContent = 'COUNTDOWN TO LAUNCH';
-      value.textContent = 'T–' + d + (d === 1 ? ' DAY' : ' DAYS');
-      phase.textContent = 'PRE-LAUNCH';
+      label.textContent = 'COUNTDOWN TO LAUNCH'; value.textContent = 'T–' + d + (d === 1 ? ' DAY' : ' DAYS');
+      phase.textContent = 'PRE-LAUNCH'; live.textContent = 'MISSION BEGINS DEC 30, 2026'; current = 0; tag = 'UP NEXT';
     } else {
-      label.textContent = 'MISSION CLOCK';
-      value.textContent = 'DAY ' + (Math.floor((now - launch) / day) + 1);
-      phase.textContent = now < landing ? 'IN TRAINING' : 'IN ORBIT · HOUSTON';
+      label.textContent = 'MISSION CLOCK'; value.textContent = 'DAY ' + (Math.floor((now - launch) / day) + 1);
+      if (now < landing) { phase.textContent = 'IN TRAINING'; live.textContent = 'NOW IN TRAINING · PROVO MTC'; current = 0; }
+      else { phase.textContent = 'IN ORBIT · HOUSTON'; live.textContent = 'NOW SERVING · TEXAS HOUSTON WEST MISSION'; current = 2; }
+      tag = 'NOW';
+    }
+    if (current >= 0 && stages[current]) {
+      var chip = document.createElement('span'); chip.className = 'now'; chip.textContent = tag;
+      stages[current].classList.add('current'); stages[current].insertBefore(chip, stages[current].firstChild);
     }
 
-    // Reduced motion: show the finished flight path, no animation.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var svg = document.getElementById('flightSvg');
-      if (svg && svg.pauseAnimations) { svg.setCurrentTime(10); svg.pauseAnimations(); }
+    // Quote: split into words so they can light up one by one.
+    var q = document.querySelector('.quote');
+    q.setAttribute('aria-label', q.textContent);
+    q.innerHTML = q.textContent.split(' ').map(function (w, i) { return '<span class="w" aria-hidden="true" style="--i:' + i + '">' + w + '</span>'; }).join(' ');
+    q.setAttribute('data-reveal', '');
+
+    // Scroll reveals.
+    if (!reduce && 'IntersectionObserver' in window) {
+      html.classList.add('fx');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+      document.querySelectorAll('[data-reveal],[data-reveal-group]').forEach(function (el) { io.observe(el); });
+    } else {
+      document.querySelectorAll('[data-reveal-group]').forEach(function (el) { el.classList.add('in'); });
+    }
+
+    // Scroll: progress (bar, rail, horizon) and parallax stars.
+    var l1 = document.querySelector('.sky .l1'), l2 = document.querySelector('.sky .l2'), ticking = false;
+    function paint() {
+      ticking = false;
+      var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      html.style.setProperty('--p', p.toFixed(4));
+      if (!reduce) {
+        l1.style.transform = 'translate3d(0,' + (-(y * 0.08) % 520) + 'px,0)';
+        l2.style.transform = 'translate3d(0,' + (-(y * 0.03) % 380) + 'px,0)';
+      }
+    }
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    addEventListener('resize', paint);
+    paint();
+
+    // Flight path: with reduced motion, show it finished.
+    var svg = document.getElementById('flightSvg');
+    if (reduce && svg && svg.pauseAnimations) { svg.setCurrentTime(10); svg.pauseAnimations(); }
+
+    // Opening: big headline in the middle, then it flies to its place.
+    if (html.classList.contains('intro')) {
+      var h1 = document.querySelector('.hero h1'), chipEl = document.getElementById('liveChip');
+      var t1, t2, ended = false;
+      var end = function () {
+        if (ended) return; ended = true;
+        clearTimeout(t1); clearTimeout(t2);
+        h1.classList.remove('rise'); chipEl.classList.remove('rise');
+        html.classList.remove('intro', 'intro-ready', 'intro-fly');
+        h1.style.transform = ''; chipEl.style.transform = '';
+        if (svg && svg.setCurrentTime) svg.setCurrentTime(0);
+        ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { removeEventListener(ev, skip); });
+      };
+      var skip = function () { h1.style.transition = chipEl.style.transition = 'none'; end(); requestAnimationFrame(function () { h1.style.transition = chipEl.style.transition = ''; }); };
+      var start = function () {
+        window.scrollTo(0, 0);
+        var vw = innerWidth, vh = innerHeight, r = h1.getBoundingClientRect(), c = chipEl.getBoundingClientRect();
+        var s = Math.min(vw * 0.9 / r.width, vh * 0.66 / r.height);
+        var cs = Math.min(1.6, vw * 0.86 / c.width);
+        var gap = 28, total = c.height * cs + gap + r.height * s;
+        var top = (vh - total) / 2;
+        var hy = top + c.height * cs + gap + r.height * s / 2, cy = top + c.height * cs / 2;
+        h1.style.transform = 'translate(' + (vw / 2 - (r.left + r.width / 2)) + 'px,' + (hy - (r.top + r.height / 2)) + 'px) scale(' + s + ')';
+        chipEl.style.transform = 'translate(' + (vw / 2 - (c.left + c.width / 2)) + 'px,' + (cy - (c.top + c.height / 2)) + 'px) scale(' + cs + ')';
+        requestAnimationFrame(function () {
+          html.classList.add('intro-ready');
+          t1 = setTimeout(function () {
+            html.classList.add('intro-fly');
+            h1.style.transform = ''; chipEl.style.transform = '';
+            t2 = setTimeout(end, 1100);
+          }, 1500);
+        });
+      };
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { addEventListener(ev, skip, { passive: true }); });
+      var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 900); })]).then(function () { requestAnimationFrame(start); });
     }
 
     // Phone: show the photos button at the bottom once the hero buttons scroll away.
-    var dock = document.getElementById('dock');
-    var link = dock.querySelector('a');
+    var dock = document.getElementById('dock'), link = dock.querySelector('a');
     if ('IntersectionObserver' in window) {
       var heroVisible = true, footVisible = false;
-      var update = function () {
-        var show = !heroVisible && !footVisible;
-        dock.classList.toggle('show', show);
-        link.tabIndex = show ? 0 : -1;
-      };
+      var update = function () { var show = !heroVisible && !footVisible; dock.classList.toggle('show', show); link.tabIndex = show ? 0 : -1; };
       new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; update(); }).observe(document.getElementById('heroActions'));
       new IntersectionObserver(function (e) { footVisible = e[0].isIntersecting; update(); }).observe(document.getElementById('pageFoot'));
     }
