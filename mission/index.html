@@ -100,9 +100,6 @@
   .hero-meta{margin:0;color:var(--accent-2);font-size:14px;font-weight:700;line-height:1.45}
   .lede{margin:0;font-size:clamp(18px,2vw,21px);line-height:1.55;color:var(--muted);max-width:48ch}
   .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
-  .mission-photo{margin:0}
-  .mission-photo img{display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line2)}
-  .mission-photo figcaption{margin-top:10px;color:var(--dim);font-size:13px;line-height:1.5}
   .story-entries{display:grid;gap:clamp(32px,5vw,64px)}
   .story-grid{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:clamp(24px,6vw,84px);align-items:start;padding-top:clamp(24px,4vw,56px);border-top:1px solid var(--line2)}
   .story-copy{display:grid;justify-items:start;gap:18px;max-width:650px}
@@ -110,8 +107,7 @@
   .story-copy .story-lead{color:var(--head);font-size:clamp(22px,2.5vw,30px);line-height:1.4;letter-spacing:-.015em}
   .section-band{border-block:1px solid var(--line2);background:rgba(17,25,43,.55)}
   .section-stack{display:grid;gap:clamp(24px,3vw,40px)}
-  .journey-grid,.extras-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-  .journey-grid .progress{justify-content:center}
+  .extras-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 
   .flight{position:relative;margin:0;border:1px solid var(--line2);border-radius:20px;background:radial-gradient(120% 90% at 50% 0%,#14203A 0%,var(--panel) 60%);padding:var(--s3);overflow:hidden}
   .flight-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--dim)}
@@ -202,8 +198,8 @@
     .map-wrap{gap:24px}
   }
   @media (max-width:720px){
-    .hero-grid,.journey-grid,.map-wrap{grid-template-columns:1fr}
-    .mission-photo{max-width:440px}
+    .hero-grid,.map-wrap{grid-template-columns:1fr}
+    .flight{max-width:440px}
     .hero h1{font-size:clamp(44px,11vw,72px)}
     .hero-copy{gap:16px}
   }
@@ -263,9 +259,29 @@
           <a class="btn ghost" href="https://photos.app.goo.gl/aA5MabhXtGWPoSjGA">See mission photos</a>
         </div>
       </div>
-      <figure class="mission-photo">
-        <img src="/assets/img/photos/baptism-560.webp" srcset="/assets/img/photos/baptism-560.webp 560w, /assets/img/photos/baptism-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 32px), 440px" width="560" height="560" alt="Toby smiling beside BYU President Shane Reese and wearing a lei at his baptism" fetchpriority="high">
-        <figcaption>With BYU President Shane Reese at my baptism, January 2024.</figcaption>
+      <figure class="flight" aria-labelledby="flight-cap">
+        <div class="mono flight-head"><span>MISSION ROUTE</span><span id="phase">Training begins December 30</span></div>
+        <svg viewBox="0 0 400 230" role="img" aria-label="Illustrated route from Provo, Utah to Houston, Texas">
+          <circle class="twinkle" cx="40" cy="40" r="1.4"/><circle class="twinkle" cx="120" cy="22" r="1.1"/><circle class="twinkle" cx="300" cy="30" r="1.5"/><circle class="twinkle" cx="370" cy="80" r="1.1"/><circle class="twinkle" cx="210" cy="140" r="1.2"/><circle class="twinkle" cx="70" cy="120" r="1"/>
+          <path class="trail route-base" d="M40 190 Q200 -10 360 190"/>
+          <path class="trail" id="routePath" pathLength="1" d="M40 190 Q200 -10 360 190"/>
+          <circle class="pin pin-start" cx="40" cy="190" r="7"/>
+          <circle class="pin" cx="360" cy="190" r="7"/>
+          <g id="routeRocket" transform="translate(200 90)" aria-hidden="true">
+            <path d="M-14 -5 2 -5 C9 -5 14 -2 16 0 14 2 9 5 2 5 L-14 5Z" fill="#F4F6FB"/>
+            <circle cx="3" cy="0" r="2.2" fill="#0C1220"/>
+            <path d="M-10 -5 -15 -11 -5 -5ZM-10 5 -15 11 -5 5Z" fill="#FF7A3D"/>
+            <path d="M-14 -3 -24 0 -14 3Z" fill="#FFB08A"/>
+            <animateMotion id="rocketFlight" begin="indefinite" dur="3s" fill="freeze" rotate="auto" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".42 0 .58 1">
+              <mpath href="#routePath"/>
+            </animateMotion>
+          </g>
+        </svg>
+        <figcaption id="flight-cap" class="ends">
+          <div><span class="mono" style="font-size:11px;color:var(--dim)">TRAINING</span><span class="city">Provo, UT</span><span class="when">Missionary Training Center<br>Dec 30, 2026</span></div>
+          <div><span class="mono" style="font-size:11px;color:var(--dim)">SERVICE</span><span class="city">Houston, TX</span><span class="when">Planned arrival<br>Jan 19, 2027</span></div>
+        </figcaption>
+        <button class="replay-route" type="button" id="replayRoute" hidden>Replay rocket flight</button>
       </figure>
     </div>
   </div>
@@ -327,41 +343,15 @@ Please add me to your Monday mission emails. Thanks!</textarea>
 <section id="journey" aria-labelledby="journey-title">
   <div class="wrap section-stack">
     <h2 class="display h2" id="journey-title">From Provo to Houston</h2>
-    <div class="journey-grid">
-      <figure class="flight" aria-labelledby="flight-cap">
-        <div class="mono flight-head"><span>MISSION ROUTE</span><span id="phase">Training begins December 30</span></div>
-        <svg viewBox="0 0 400 230" role="img" aria-label="Illustrated route from Provo, Utah to Houston, Texas">
-          <circle class="twinkle" cx="40" cy="40" r="1.4"/><circle class="twinkle" cx="120" cy="22" r="1.1"/><circle class="twinkle" cx="300" cy="30" r="1.5"/><circle class="twinkle" cx="370" cy="80" r="1.1"/><circle class="twinkle" cx="210" cy="140" r="1.2"/><circle class="twinkle" cx="70" cy="120" r="1"/>
-          <path class="trail route-base" d="M40 190 Q200 -10 360 190"/>
-          <path class="trail" id="routePath" pathLength="1" d="M40 190 Q200 -10 360 190"/>
-          <circle class="pin pin-start" cx="40" cy="190" r="7"/>
-          <circle class="pin" cx="360" cy="190" r="7"/>
-          <g id="routeRocket" transform="translate(200 90)" aria-hidden="true">
-            <path d="M-14 -5 2 -5 C9 -5 14 -2 16 0 14 2 9 5 2 5 L-14 5Z" fill="#F4F6FB"/>
-            <circle cx="3" cy="0" r="2.2" fill="#0C1220"/>
-            <path d="M-10 -5 -15 -11 -5 -5ZM-10 5 -15 11 -5 5Z" fill="#FF7A3D"/>
-            <path d="M-14 -3 -24 0 -14 3Z" fill="#FFB08A"/>
-            <animateMotion id="rocketFlight" begin="indefinite" dur="3s" fill="freeze" rotate="auto" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".42 0 .58 1">
-              <mpath href="#routePath"/>
-            </animateMotion>
-          </g>
-        </svg>
-        <figcaption id="flight-cap" class="ends">
-          <div><span class="mono" style="font-size:11px;color:var(--dim)">TRAINING</span><span class="city">Provo, UT</span><span class="when">Missionary Training Center<br>Dec 30, 2026</span></div>
-          <div><span class="mono" style="font-size:11px;color:var(--dim)">SERVICE</span><span class="city">Houston, TX</span><span class="when">Planned arrival<br>Jan 19, 2027</span></div>
-        </figcaption>
-        <button class="replay-route" type="button" id="replayRoute" hidden>Replay rocket flight</button>
-      </figure>
-      <div class="card progress" id="missionProgress" data-status="waiting">
-        <div class="progress-top"><h3>Mission progress</h3><span class="progress-read" id="progRead">Training begins Dec 30, 2026</span></div>
-        <div class="ptrack" id="progBar" role="progressbar" aria-label="Mission progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Training begins December 30, 2026">
-          <span class="pfill"></span>
-          <i class="tick" style="--at:0%"></i><i class="tick" style="--at:50%"></i><i class="tick" style="--at:100%"></i>
-          <span class="progress-dot"></span>
-        </div>
-        <div class="ticks mono" aria-hidden="true"><span style="--at:0%">DAY 1</span><span style="--at:50%">HALFWAY</span><span style="--at:100%">HOME</span></div>
-        <p class="note" id="progNote">Progress starts when I begin training in Provo on Dec 30, 2026.</p>
+    <div class="card progress" id="missionProgress" data-status="waiting">
+      <div class="progress-top"><h3>Mission progress</h3><span class="progress-read" id="progRead">Training begins Dec 30, 2026</span></div>
+      <div class="ptrack" id="progBar" role="progressbar" aria-label="Mission progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Training begins December 30, 2026">
+        <span class="pfill"></span>
+        <i class="tick" style="--at:0%"></i><i class="tick" style="--at:50%"></i><i class="tick" style="--at:100%"></i>
+        <span class="progress-dot"></span>
       </div>
+      <div class="ticks mono" aria-hidden="true"><span style="--at:0%">DAY 1</span><span style="--at:50%">HALFWAY</span><span style="--at:100%">HOME</span></div>
+      <p class="note" id="progNote">Progress starts when I begin training in Provo on Dec 30, 2026.</p>
     </div>
     <div class="stages">
       <div class="card stage"><h3>Train in Provo</h3><p>Missionary Training Center in Provo. Learning, praying and getting ready to go.</p></div>
