@@ -98,17 +98,13 @@
   .hero-meta{margin:0;color:var(--accent-2);font-size:14px;font-weight:700;line-height:1.45}
   .lede{margin:0;font-size:clamp(18px,2vw,21px);line-height:1.55;color:var(--muted);max-width:48ch}
   .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
-  .mission-photo,.story-photo{margin:0}
-  .mission-photo img,.story-photo img{display:block;width:100%;object-fit:cover;border-radius:var(--r);border:1px solid var(--line2)}
-  .mission-photo img{aspect-ratio:4/5;height:auto;object-position:50% 15%}
-  .mission-photo figcaption,.story-photo figcaption{margin-top:10px;color:var(--dim);font-size:13px;line-height:1.5}
-  .story-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr);gap:clamp(24px,7vw,100px);align-items:center;padding-top:clamp(24px,4vw,56px);border-top:1px solid var(--line2)}
+  .mission-photo{margin:0}
+  .mission-photo img{display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line2)}
+  .mission-photo figcaption{margin-top:10px;color:var(--dim);font-size:13px;line-height:1.5}
+  .story-grid{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:clamp(24px,6vw,84px);align-items:start;padding-top:clamp(24px,4vw,56px);border-top:1px solid var(--line2)}
   .story-copy{display:grid;justify-items:start;gap:18px;max-width:650px}
   .story-copy p{margin:0;color:var(--muted);font-size:18px;line-height:1.65}
   .story-copy .story-lead{color:var(--head);font-size:clamp(22px,2.5vw,30px);line-height:1.4;letter-spacing:-.015em}
-  .story-copy a{font-weight:600;text-underline-offset:4px}
-  .story-photo{max-width:300px;justify-self:end}
-  .story-photo img{height:auto}
   .section-band{border-block:1px solid var(--line2);background:rgba(17,25,43,.55)}
   .section-stack{display:grid;gap:clamp(24px,3vw,40px)}
   .journey-grid,.extras-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -203,7 +199,6 @@
     .navlinks{gap:2px 16px}
     .navlinks a{font-size:13px}
     .story-grid,.extras-grid{grid-template-columns:1fr}
-    .story-photo{justify-self:start;width:100%}
     .share-card{grid-template-columns:1fr;padding:24px}
     .qr{display:none}
     .actions .btn{width:100%}
@@ -253,8 +248,8 @@
         </div>
       </div>
       <figure class="mission-photo">
-        <img src="/assets/img/toby-zheng-temple-mission.jpg" width="960" height="1440" alt="Toby holding a book and smiling in front of the Salt Lake Temple, with Angel Moroni atop the center spire" fetchpriority="high">
-        <figcaption>At the Salt Lake Temple before leaving for my mission.</figcaption>
+        <img src="/assets/img/photos/baptism-560.webp" srcset="/assets/img/photos/baptism-560.webp 560w, /assets/img/photos/baptism-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 32px), 440px" width="560" height="560" alt="Toby smiling beside BYU President Shane Reese and wearing a lei at his baptism" fetchpriority="high">
+        <figcaption>With BYU President Shane Reese at my baptism, January 2024.</figcaption>
       </figure>
     </div>
   </div>
@@ -263,16 +258,13 @@
 <main id="main">
 <section id="why" aria-labelledby="why-title">
   <div class="wrap story-grid">
+    <h2 class="display h2" id="why-title">Why I’m serving</h2>
     <div class="story-copy">
-      <h2 class="display h2" id="why-title">Why I’m serving</h2>
-      <p class="story-lead">When I came to BYU, I was afraid of religion. The people I met there helped me see faith differently.</p>
-      <p>I joined The Church of Jesus Christ of Latter-day Saints in January 2024. Choosing to serve a mission was a difficult, personal decision. In Houston, I hope to share what I’ve learned about Jesus Christ and serve the people I meet.</p>
-      <a href="/#ch-faith">Read how I joined the Church <span aria-hidden="true">→</span></a>
+      <p class="story-lead">When I came to Provo from China for high school, I didn’t expect to choose BYU.</p>
+      <p>On my campus visit, I remember sitting in the Hinckley Building looking at a campus map. Hearing the tour guides talk about BYU and seeing students hard at work in the Tanner Building challenged some of my assumptions about the school.</p>
+      <p>I was afraid of religion at first. During my time at BYU, the people I met and the experiences I had helped me see faith differently. In January 2024, I was baptized into The Church of Jesus Christ of Latter-day Saints.</p>
+      <p>Choosing to serve a mission was a difficult and personal decision. In Houston, I hope to share what I’ve learned about Jesus Christ and serve the people I meet.</p>
     </div>
-    <figure class="story-photo">
-      <img src="/assets/img/photos/baptism-560.webp" width="560" height="560" alt="Toby with BYU President Shane Reese at Toby’s baptism" loading="lazy" decoding="async">
-      <figcaption>My baptism at BYU, January 2024.</figcaption>
-    </figure>
   </div>
 </section>
 
