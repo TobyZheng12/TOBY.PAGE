@@ -78,6 +78,17 @@
   .cta-xl:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(255,122,61,.8)}
   .ghost{border:1.5px solid #3A4660;color:var(--text);font-weight:600;background:rgba(7,11,20,.4)}.ghost:hover{border-color:var(--accent);color:var(--accent)}
 
+  .email-signup{max-width:600px}
+  .email-signup summary{list-style:none;cursor:pointer}
+  .email-signup summary::-webkit-details-marker{display:none}
+  .email-signup summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px}
+  .email-signup[open] summary::after{transform:rotate(225deg);margin-top:4px}
+  .email-signup summary:focus-visible,.email-draft textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .email-signup-panel{display:grid;gap:16px;margin-top:16px;padding:clamp(16px,4vw,24px);border:1px solid var(--line2);border-radius:var(--r);background:var(--panel)}
+  .email-draft{display:grid;gap:8px;font-weight:600}
+  .email-draft textarea{width:100%;min-height:120px;padding:12px;border:1px solid #3A4660;border-radius:8px;background:var(--bg);color:var(--text);font:400 1rem/1.55 Inter,system-ui,sans-serif;resize:vertical}
+  .email-signup-panel p{margin:0;color:var(--muted);line-height:1.6}
+
   .card{border:1px solid var(--line2);border-radius:var(--r);padding:28px;background:rgba(12,18,32,.88);backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:12px}
   .card h3{margin:0;font-size:22px;color:var(--head)} .card p{margin:0;font-size:16px;line-height:1.6;color:#A9B3CA}
   a.card{text-decoration:none;transition:border-color .2s,transform .2s}
@@ -462,13 +473,27 @@
   </div>
 </section>
 
-<section>
+<section id="monday-emails">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
     <div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px" data-reveal>
       <p class="mono eyebrow">TRANSMISSIONS</p>
       <h2 class="display h2">Weekly updates from the field</h2>
       <p style="margin:0;font-size:18px;line-height:1.65;color:var(--muted);max-width:600px">I send an email every Monday with stories, lessons and the best photos of the week. The album updates as new pictures come in. Want to be on the list? Send me a note.</p>
-      <p style="margin:4px 0 0"><a class="btn ghost" href="mailto:yitong.zheng@missionary.org?subject=Please%20add%20me%20to%20your%20Monday%20emails">Join my Monday emails</a></p>
+      <details class="email-signup">
+        <summary class="btn ghost">Join my Monday emails</summary>
+        <div class="email-signup-panel">
+          <label class="email-draft" for="mondayDraft">Edit your email draft
+            <textarea id="mondayDraft" rows="5" maxlength="800">Hi Toby,
+
+Please add me to your Monday mission emails. Thanks!</textarea>
+          </label>
+          <div class="actions">
+            <a class="btn cta" id="mondayGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yitong.zheng%40missionary.org&amp;su=Please%20add%20me%20to%20your%20Monday%20emails&amp;body=Hi%20Toby%2C%0D%0A%0D%0APlease%20add%20me%20to%20your%20Monday%20mission%20emails.%20Thanks!" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
+            <a class="btn ghost" id="mondayMail" href="mailto:yitong.zheng@missionary.org?subject=Please%20add%20me%20to%20your%20Monday%20emails&amp;body=Hi%20Toby%2C%0D%0A%0D%0APlease%20add%20me%20to%20your%20Monday%20mission%20emails.%20Thanks!">Open email app</a>
+          </div>
+          <p>Send the draft from Gmail or your email app, or <a href="https://docs.google.com/forms/d/e/1FAIpQLScNY8GyFJjOYyP8emtOOYS1H1k5DGDRYGBqsCqIBaVRNFhUNw/viewform" target="_blank" rel="noopener noreferrer">sign up with Google Forms</a>.</p>
+        </div>
+      </details>
     </div>
     <div class="card" data-reveal style="--i:2;flex:1 1 340px;min-width:0;border-radius:20px;padding:32px;gap:16px">
       <span class="mono stat-label">MISSIONARY EMAIL</span>
@@ -540,6 +565,23 @@
   (function () {
     var html = document.documentElement;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Keep both compose links in sync with the draft visitors edit on the page.
+    var mondayDraft = document.getElementById('mondayDraft');
+    var mondayGmail = document.getElementById('mondayGmail');
+    var mondayMail = document.getElementById('mondayMail');
+    var gmailCompose = new URL(mondayGmail.href);
+    var mailCompose = new URL(mondayMail.href);
+    function updateMondayDraft() {
+      var body = mondayDraft.value || mondayDraft.defaultValue;
+      gmailCompose.searchParams.set('body', body);
+      mondayGmail.href = gmailCompose.href;
+      mailCompose.searchParams.set('body', body.replace(/\n/g, '\r\n'));
+      var mailQuery = mailCompose.searchParams.toString().replace(/\+/g, '%20');
+      mondayMail.href = 'mailto:' + mailCompose.pathname + '?' + mailQuery;
+    }
+    mondayDraft.addEventListener('input', updateMondayDraft);
+    updateMondayDraft();
 
     // Where the mission stands today: countdown, status chip, flight phase, current stage.
     var launch = new Date('2026-12-30T12:00:00-07:00').getTime();
