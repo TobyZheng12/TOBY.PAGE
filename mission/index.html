@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/img/mission-mark.png" sizes="64x64">
 <link rel="canonical" href="https://yitongz.com/mission/">
 <meta name="theme-color" content="#070B14">
 <title>Houston, We Have a Mission · Elder Yitong “Toby” Zheng</title>
@@ -88,10 +88,12 @@
   .hero{padding:24px var(--s3) 0}
   .hero-inner{display:grid;gap:clamp(24px,4.5vw,64px)}
   .topnav{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line2)}
-  .site-name{display:inline-flex;align-items:center;min-height:44px;color:var(--head);font-weight:700;text-decoration:none;letter-spacing:-.02em}
+  .site-name{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--head);font-weight:700;text-decoration:none;letter-spacing:-.02em}
+  .site-name img{flex:none}
   .navlinks{display:flex;flex-wrap:wrap;gap:2px 20px}
   .navlinks a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:14px;font-weight:600;text-decoration:none}
   .navlinks a:hover{color:var(--accent-2);text-decoration:underline;text-underline-offset:4px}
+  .navlinks .portfolio-link{color:var(--accent-2);text-decoration:underline;text-underline-offset:4px}
   .hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,6vw,96px);align-items:center}
   .hero-copy{display:grid;gap:20px;justify-items:start}
   .hero h1{margin:0;font-size:clamp(48px,6.5vw,96px);line-height:.94}
@@ -209,7 +211,7 @@
     section{padding:48px 16px}
     .hero{padding:12px 16px 0}
     .topnav{gap:0}
-    .navlinks{gap:2px 16px}
+    .navlinks{gap:2px 12px}
     .navlinks a{font-size:13px}
     .story-grid,.extras-grid{grid-template-columns:1fr}
     .share-card{grid-template-columns:1fr;padding:24px}
@@ -242,11 +244,12 @@
 <header class="hero">
   <div class="wrap hero-inner">
     <nav class="topnav" aria-label="Primary">
-      <a class="site-name" href="/">Yitong “Toby” Zheng</a>
+      <a class="site-name" href="/"><img src="/assets/img/mission-mark.png" width="28" height="28" alt="">Yitong “Toby” Zheng</a>
       <div class="navlinks">
         <a href="#why">Why I’m serving</a>
-        <a href="#journey">The journey</a>
+        <a href="#journey">Journey</a>
         <a href="#monday-emails">Monday emails</a>
+        <a class="portfolio-link" href="/#work" aria-label="Portfolio: work and studies">Portfolio</a>
       </div>
     </nav>
 
@@ -434,6 +437,7 @@ Please add me to your Monday mission emails. Thanks!</textarea>
     <p class="mono eyebrow">MORE ABOUT ME</p>
     <div class="grid">
       <a class="card" href="/#story"><h3>My story →</h3><p>How a kid from China ended up at BYU, and how I found the gospel.</p></a>
+      <a class="card" href="/#work"><h3>Work and studies →</h3><p>My supply chain work, projects, and studies at BYU.</p></a>
       <a class="card" href="/#mentor"><h3>Would you be my mentor? →</h3><p>I love being mentored. I’d love to hear what you’ve learned about faith, life or work.</p></a>
     </div>
   </div>
