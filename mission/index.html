@@ -101,6 +101,7 @@
   .mission-photo{margin:0}
   .mission-photo img{display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line2)}
   .mission-photo figcaption{margin-top:10px;color:var(--dim);font-size:13px;line-height:1.5}
+  .story-entries{display:grid;gap:clamp(32px,5vw,64px)}
   .story-grid{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:clamp(24px,6vw,84px);align-items:start;padding-top:clamp(24px,4vw,56px);border-top:1px solid var(--line2)}
   .story-copy{display:grid;justify-items:start;gap:18px;max-width:650px}
   .story-copy p{margin:0;color:var(--muted);font-size:18px;line-height:1.65}
@@ -269,13 +270,23 @@
 
 <main id="main">
 <section id="why" aria-labelledby="why-title">
-  <div class="wrap story-grid">
-    <h2 class="display h2" id="why-title">Why I’m serving</h2>
-    <div class="story-copy">
-      <p class="story-lead">I was afraid of religion when I came to BYU. My friends and roommates helped me see faith differently.</p>
-      <p>I had a lot of questions, and my friends took the time to answer them. They also served me in ways that showed me what it looks like to follow Jesus Christ. Their example made a real difference to me.</p>
-      <p>I took an introductory class about the Church with Lloyd D. Newell. He answered many of my questions, and I learned what members of the Church believe. What I learned in class and what I saw in my friends both helped me decide to get baptized in January 2024.</p>
-      <p>Choosing to serve a mission was a difficult and personal decision. In Houston, I hope to share what I’ve learned about Jesus Christ and serve others the way my friends served me.</p>
+  <div class="wrap story-entries">
+    <div class="story-grid">
+      <h2 class="display h2" id="why-title">Why I’m serving</h2>
+      <div class="story-copy">
+        <p class="story-lead">“Have you ever thought about serving a mission?”</p>
+        <p>I was a peer mentor for first-year students at BYU and worked with John Hilton III, a religion professor. We met often, and he asked me that question during one of our meetings. I’d never wanted to serve a mission, so I told him I probably wouldn’t.</p>
+        <p>After that conversation, I felt the Spirit so strongly that I realized I wanted to go. I faced a lot of challenges in making that decision and getting to the point where I could serve. In Houston, I hope to share what I’ve learned about Jesus Christ and serve others the way people have served me.</p>
+      </div>
+    </div>
+    <div class="story-grid" id="faith-story">
+      <h3 class="display h2">How I joined the Church</h3>
+      <div class="story-copy">
+        <p class="story-lead">I was afraid of religion when I came to BYU. My friends and roommates helped me see faith differently.</p>
+        <p>I had a lot of questions, and my friends took the time to answer them. They also served me in ways that showed me what it looks like to follow Jesus Christ.</p>
+        <p>I took an introductory class about the Church with Lloyd D. Newell. He answered many of my questions, and I learned what members of the Church believe. What I learned in class and what I saw in my friends both helped me decide to be baptized into The Church of Jesus Christ of Latter-day Saints in January 2024.</p>
+        <p><a href="https://speeches.byu.edu/speakers/lloyd-d-newell/">Read or listen to Lloyd D. Newell’s BYU talks</a></p>
+      </div>
     </div>
   </div>
 </section>
