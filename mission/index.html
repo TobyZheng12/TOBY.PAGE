@@ -115,6 +115,7 @@
   .flight-head span:last-child{color:var(--accent-2)}
   .flight svg{display:block;width:100%;height:auto;max-height:208px;margin:8px 0 4px;overflow:visible}
   .trail{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
+  .route-base{stroke:#3A4660;stroke-dasharray:4 6}
   .pin{fill:var(--bg);stroke:var(--accent);stroke-width:2.5}
   .pin-start{stroke:#9AA6C2}
   .twinkle{fill:#cfd8ff;opacity:.7}
@@ -123,6 +124,8 @@
   .ends div:last-child{text-align:right}
   .ends .city{white-space:nowrap;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1;color:var(--head);letter-spacing:.02em}
   .ends .when{font-size:13px;color:#9AA6C2}
+  .replay-route{margin-top:8px;padding:0;min-height:44px;border:0;background:none;color:var(--accent-2);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .replay-route:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 
   /* Mission milestones and progress */
   .stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -133,8 +136,13 @@
   .progress{gap:18px}
   .progress-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
   .progress-read{font-size:16px;color:var(--head);font-weight:600}
-  .ptrack{position:relative;height:12px;border-radius:999px;background:#151D30;border:1px solid var(--line2)}
-  .pfill{position:absolute;left:0;top:0;bottom:0;width:var(--pct,0%);border-radius:999px;background:linear-gradient(90deg,#9AA6C2,var(--accent));transition:width 1.6s cubic-bezier(.45,0,.2,1)}
+  .ptrack{--shown-pct:var(--pct,0%);position:relative;height:12px;border-radius:999px;background:#151D30;border:1px solid var(--line2)}
+  .progress.awaiting-reveal .ptrack{--shown-pct:0%}
+  .pfill{position:absolute;left:0;top:0;bottom:0;width:var(--shown-pct);border-radius:999px;background:linear-gradient(90deg,#9AA6C2,var(--accent));transition:width 1.2s ease-out}
+  .progress-dot{position:absolute;top:50%;left:var(--shown-pct);width:12px;height:12px;transform:translate(-50%,-50%);border-radius:50%;background:var(--accent);transition:left 1.2s ease-out}
+  .progress[data-status="waiting"] .progress-dot{background:var(--bg);border:2px solid var(--accent)}
+  .progress[data-status="waiting"].motion-entered .progress-dot{animation:start-pulse 1.2s ease-out 2}
+  @keyframes start-pulse{from{box-shadow:0 0 0 0 rgba(255,122,61,.55)}to{box-shadow:0 0 0 9px rgba(255,122,61,0)}}
   .tick{position:absolute;top:50%;left:var(--at);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--bg);border:2px solid #3A4660}
   .tick.done{border-color:var(--accent);background:var(--accent)}
   .ticks{position:relative;height:16px;font-size:11px;letter-spacing:.12em;color:var(--dim)}
@@ -158,6 +166,10 @@
   .map{margin:0}
   .map svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;overflow:visible}
   .area{fill:rgba(255,122,61,.07);stroke:var(--accent);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+  .map.motion-entered .area{animation:trace-area 2s ease-in-out}
+  .map.motion-entered .city:not(.ref) circle{animation:mark-city .55s ease-out 1.45s}
+  @keyframes trace-area{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes mark-city{50%{transform:scale(1.65)}}
   .river{fill:none;stroke:#23324F;stroke-width:3;stroke-linecap:round}
   .city circle{fill:var(--accent);transform-box:fill-box;transform-origin:center}
   .city text{font-family:'JetBrains Mono',monospace;font-size:21px;letter-spacing:.06em;fill:#D3DAEA}
@@ -306,31 +318,35 @@ Please add me to your Monday mission emails. Thanks!</textarea>
         <div class="mono flight-head"><span>MISSION ROUTE</span><span id="phase">Training begins December 30</span></div>
         <svg viewBox="0 0 400 230" role="img" aria-label="Illustrated route from Provo, Utah to Houston, Texas">
           <circle class="twinkle" cx="40" cy="40" r="1.4"/><circle class="twinkle" cx="120" cy="22" r="1.1"/><circle class="twinkle" cx="300" cy="30" r="1.5"/><circle class="twinkle" cx="370" cy="80" r="1.1"/><circle class="twinkle" cx="210" cy="140" r="1.2"/><circle class="twinkle" cx="70" cy="120" r="1"/>
-          <path class="trail" d="M40 190 Q200 -10 360 190"/>
+          <path class="trail route-base" d="M40 190 Q200 -10 360 190"/>
+          <path class="trail" id="routePath" pathLength="1" d="M40 190 Q200 -10 360 190"/>
           <circle class="pin pin-start" cx="40" cy="190" r="7"/>
           <circle class="pin" cx="360" cy="190" r="7"/>
-          <g transform="translate(200 90)" aria-hidden="true">
-            <g>
-              <path d="M-14 -5 2 -5 C9 -5 14 -2 16 0 14 2 9 5 2 5 L-14 5Z" fill="#F4F6FB"/>
-              <circle cx="3" cy="0" r="2.2" fill="#0C1220"/>
-              <path d="M-10 -5 -15 -11 -5 -5ZM-10 5 -15 11 -5 5Z" fill="#FF7A3D"/>
-              <path d="M-14 -3 -24 0 -14 3Z" fill="#FFB08A"></path>
-            </g>
+          <g id="routeRocket" transform="translate(200 90)" aria-hidden="true">
+            <path d="M-14 -5 2 -5 C9 -5 14 -2 16 0 14 2 9 5 2 5 L-14 5Z" fill="#F4F6FB"/>
+            <circle cx="3" cy="0" r="2.2" fill="#0C1220"/>
+            <path d="M-10 -5 -15 -11 -5 -5ZM-10 5 -15 11 -5 5Z" fill="#FF7A3D"/>
+            <path d="M-14 -3 -24 0 -14 3Z" fill="#FFB08A"/>
+            <animateMotion id="rocketFlight" begin="indefinite" dur="3s" fill="freeze" rotate="auto" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".42 0 .58 1">
+              <mpath href="#routePath"/>
+            </animateMotion>
           </g>
         </svg>
         <figcaption id="flight-cap" class="ends">
           <div><span class="mono" style="font-size:11px;color:var(--dim)">TRAINING</span><span class="city">Provo, UT</span><span class="when">Missionary Training Center<br>Dec 30, 2026</span></div>
           <div><span class="mono" style="font-size:11px;color:var(--dim)">SERVICE</span><span class="city">Houston, TX</span><span class="when">Planned arrival<br>Jan 19, 2027</span></div>
         </figcaption>
+        <button class="replay-route" type="button" id="replayRoute" hidden>Replay rocket flight</button>
       </figure>
-      <div class="card progress">
-        <div class="progress-top"><h3>Mission progress</h3><span class="progress-read" id="progRead">Begins Dec 30, 2026 · about 730 days</span></div>
-        <div class="ptrack" id="progBar" role="progressbar" aria-label="Mission progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="card progress" id="missionProgress" data-status="waiting">
+        <div class="progress-top"><h3>Mission progress</h3><span class="progress-read" id="progRead">Training begins Dec 30, 2026</span></div>
+        <div class="ptrack" id="progBar" role="progressbar" aria-label="Mission progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Training begins December 30, 2026">
           <span class="pfill"></span>
           <i class="tick" style="--at:0%"></i><i class="tick" style="--at:50%"></i><i class="tick" style="--at:100%"></i>
+          <span class="progress-dot"></span>
         </div>
         <div class="ticks mono" aria-hidden="true"><span style="--at:0%">DAY 1</span><span style="--at:50%">HALFWAY</span><span style="--at:100%">HOME</span></div>
-        <p class="note">Mandarin-speaking service in the Texas Houston West Mission, December 2026 to December 2028.</p>
+        <p class="note" id="progNote">Progress starts when I begin training in Provo on Dec 30, 2026.</p>
       </div>
     </div>
     <div class="stages">
@@ -460,21 +476,113 @@ Please add me to your Monday mission emails. Thanks!</textarea>
     var home = new Date('2029-01-01T00:00:00-06:00').getTime();
     var day = 86400000, now = Date.now();
     var phase = document.getElementById('phase');
-    var stages = document.querySelectorAll('.stage'), current, tag;
-    if (now >= home) {
-      phase.textContent = 'Mission complete'; current = 3; tag = 'Complete';
-    } else if (now >= landing) {
-      phase.textContent = 'Serving in Texas'; current = 2; tag = 'Current stage';
-    } else if (now >= launch) {
-      phase.textContent = 'Training in Provo'; current = 0; tag = 'Current stage';
-    } else {
-      phase.textContent = 'Training begins December 30'; current = 0; tag = 'Up next';
-    }
+    var stages = document.querySelectorAll('.stage');
     var chip = document.createElement('span');
     chip.className = 'now';
-    chip.textContent = tag;
-    stages[current].classList.add('current');
-    stages[current].prepend(chip);
+    var progressCard = document.getElementById('missionProgress');
+    var bar = document.getElementById('progBar');
+    var read = document.getElementById('progRead');
+    var progressNote = document.getElementById('progNote');
+    var markers = progressCard.querySelectorAll('.tick, .ticks span');
+
+    function timeUntilStart(ms) {
+      var hours = Math.floor(ms / (60 * 60 * 1000));
+      var days = Math.floor(hours / 24);
+      if (days) return days + (days === 1 ? ' day, ' : ' days, ') + (hours % 24) + ' hr';
+      if (hours) return hours + ' hr, ' + (Math.floor(ms / 60000) % 60) + ' min';
+      return Math.ceil(ms / 60000) + ' min';
+    }
+
+    function updateMissionStatus() {
+      var today = Date.now();
+      var elapsed = Math.max(0, today - launch);
+      var pct = Math.min(100, elapsed / (home - launch) * 100);
+      var current = 0, tag = 'Current stage';
+      if (today >= home) {
+        phase.textContent = 'Mission complete';
+        current = 3;
+        tag = 'Complete';
+      } else if (today >= landing) {
+        phase.textContent = 'Serving in Texas';
+        current = 2;
+      } else if (today >= launch) {
+        phase.textContent = 'Training in Provo';
+      } else {
+        phase.textContent = 'Training begins December 30';
+        tag = 'Up next';
+      }
+      stages.forEach(function (stage, index) {
+        stage.classList.toggle('current', index === current);
+      });
+      chip.textContent = tag;
+      if (chip.parentElement !== stages[current]) stages[current].prepend(chip);
+
+      progressCard.dataset.status = today < launch ? 'waiting' : 'started';
+      var label;
+      if (today < launch) {
+        label = 'Starts in ' + timeUntilStart(launch - today);
+        progressNote.textContent = 'Progress starts when I begin training in Provo on Dec 30, 2026.';
+      } else if (today >= home) {
+        label = 'Mission complete · 2026–2028';
+        progressNote.textContent = 'Mandarin-speaking service in the Texas Houston West Mission.';
+      } else {
+        var dayNumber = Math.floor(elapsed / day) + 1;
+        var percent = pct < 0.1 ? 'Under 0.1%' : Math.floor(pct * 10) / 10 + '%';
+        label = 'Day ' + dayNumber + ' · ' + percent;
+        progressNote.textContent = 'Progress is based on the planned mission dates, December 2026 to December 2028.';
+      }
+      read.textContent = label;
+      bar.style.setProperty('--pct', pct + '%');
+      bar.setAttribute('aria-valuenow', pct);
+      bar.setAttribute('aria-valuetext', label);
+      markers.forEach(function (marker) {
+        var milestone = parseFloat(marker.style.getPropertyValue('--at'));
+        marker.classList.toggle('done', today >= launch && pct >= milestone);
+      });
+    }
+
+    // Play decorative motion as readers reach each illustration.
+    var routePath = document.getElementById('routePath');
+    var routeRocket = document.getElementById('routeRocket');
+    var flight = document.getElementById('rocketFlight');
+    var replay = document.getElementById('replayRoute');
+    var canFly = !reduce && typeof flight.beginElement === 'function';
+    var routeTrace;
+    function playFlight() {
+      routeRocket.removeAttribute('transform');
+      flight.beginElement();
+      if (routePath.animate) {
+        if (routeTrace) routeTrace.cancel();
+        routeTrace = routePath.animate([
+          { strokeDasharray: '1', strokeDashoffset: 1 },
+          { strokeDasharray: '1', strokeDashoffset: 0 }
+        ], { duration: 3000, easing: 'ease-in-out' });
+      }
+    }
+    if (canFly) {
+      replay.hidden = false;
+      replay.addEventListener('click', playFlight);
+    }
+    if (!reduce && 'IntersectionObserver' in window) {
+      var routeFigure = replay.closest('figure');
+      var mapFigure = document.querySelector('.map');
+      progressCard.classList.add('awaiting-reveal');
+      var motionObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.intersectionRatio < 0.35) return;
+          var target = entry.target;
+          target.classList.add('motion-entered');
+          if (target === progressCard) target.classList.remove('awaiting-reveal');
+          if (target === routeFigure) playFlight();
+          motionObserver.unobserve(target);
+        });
+      }, { threshold: 0.35 });
+      if (canFly) motionObserver.observe(routeFigure);
+      motionObserver.observe(mapFigure);
+      motionObserver.observe(progressCard);
+    }
+    updateMissionStatus();
+    setInterval(updateMissionStatus, 30000);
 
     // Keep the small rocket rail in sync with reading progress.
     var ticking = false;
@@ -492,17 +600,6 @@ Please add me to your Monday mission emails. Thanks!</textarea>
     }, { passive: true });
     addEventListener('resize', paint);
     paint();
-
-    // Mission progress: about 730 days from Dec 30, 2026.
-    var total = 730, bar = document.getElementById('progBar'), read = document.getElementById('progRead');
-    var dayN = Math.floor((now - launch) / day) + 1, pct;
-    if (now < launch) { pct = 0; read.textContent = 'Begins Dec 30, 2026 · about 730 days'; }
-    else if (now >= home) { pct = 100; read.textContent = 'Mission complete · 2026–2028'; }
-    else { pct = Math.min(100, dayN / total * 100); read.textContent = 'Day ' + dayN + ' of about ' + total + ' · ' + Math.round(pct) + '%'; }
-    bar.style.setProperty('--pct', pct + '%'); bar.setAttribute('aria-valuenow', Math.round(pct));
-    var marks = [1, 365, 730];
-    document.querySelectorAll('.tick').forEach(function (t, i) { if (now >= launch && (now >= home || dayN >= marks[i])) t.classList.add('done'); });
-    document.querySelectorAll('.ticks span').forEach(function (t, i) { if (now >= launch && (now >= home || dayN >= marks[i])) t.classList.add('done'); });
 
     // Scripture of the day (changes at midnight in Houston).
     var verses = [
